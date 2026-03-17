@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SciOly Practice Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--nv:#083D77;--bg:#EBECD3;--mg:#DA4167;--gd:#F4D35E;--co:#F78764;--nd:#052a52;--lt:#c8d8f0}
+body{background:var(--bg);font-family:'Inter',sans-serif;min-height:100vh}
+.app{display:flex;min-height:100vh}
+.sb{width:250px;background:var(--nv);color:white;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto;flex-shrink:0}
+.sb-logo{padding:15px 15px 12px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;gap:9px}
+.sb-li{display:flex;align-items:center;gap:9px;padding:7px 12px;cursor:pointer;border-radius:7px;margin:1px 5px;transition:background .15s;color:rgba(255,255,255,0.7);font-size:12px}
+.sb-li:hover{background:rgba(255,255,255,0.07)}
+.sb-li.on{background:var(--mg);color:white}
+.sb-li .ic{font-size:12px;width:16px;text-align:center;flex-shrink:0}
+.sb-sec{padding:13px 12px 4px;font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);font-weight:700}
+.sb-div{border:none;border-top:1px solid rgba(255,255,255,0.1);margin:4px 12px}
+.sb-foot{padding:12px;margin-top:auto;font-size:9px;color:rgba(255,255,255,0.25);line-height:1.6}
+.main{flex:1;margin-left:250px;min-height:100vh;overflow-y:auto}
+/* HOME */
+.home-hdr{padding:26px 32px 0;border-bottom:2px solid var(--nv)}
+.home-h1{font-family:'DM Serif Display',serif;font-size:44px;color:var(--nv);line-height:1}
+.home-h2{font-family:'DM Serif Display',serif;font-style:italic;font-size:44px;color:var(--mg);margin-bottom:10px}
+.home-desc{font-size:11px;color:#555;max-width:520px;line-height:1.7;font-family:'IBM Plex Mono',monospace;margin-bottom:20px}
+.home-body{padding:24px 32px}
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev-card{border-radius:10px;padding:18px;cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
+.ev-card:hover{transform:translateY(-2px)}
+.ev-card.nv{background:var(--nv);color:white}
+.ev-card.gd{background:var(--gd);color:var(--nv)}
+.ev-card .ci{font-size:22px;margin-bottom:8px;display:block}
+.ev-card h3{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:5px}
+.ev-card .cd{font-size:10px;line-height:1.6;opacity:.78;font-family:'IBM Plex Mono',monospace}
+.ev-card .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.ev-card .tg{padding:2px 6px;border-radius:3px;font-size:9px;font-family:'IBM Plex Mono',monospace;font-weight:500}
+.ev-card.nv .tg{background:rgba(255,255,255,0.13);color:rgba(255,255,255,0.86)}
+.ev-card.gd .tg{background:rgba(8,61,119,0.11);color:var(--nv)}
+.ev-card .sa{position:absolute;bottom:12px;right:12px;font-size:10px;opacity:.5;font-family:'IBM Plex Mono',monospace}
+.ev-card.nv .sa,.ev-card.nv .sa{color:white}
+.ev-card.gd .sa{color:var(--nv)}
+/* TOPBAR shared */
+.topbar{background:var(--nv);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
+.bbtn{display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:11px;font-family:'IBM Plex Mono',monospace;color:white;background:none;border:1.5px solid rgba(255,255,255,0.3);padding:5px 11px;border-radius:5px;transition:background .15s}
+.bbtn:hover{background:rgba(255,255,255,0.1)}
+.dbtn{padding:4px 9px;border-radius:4px;font-size:10px;font-family:'IBM Plex Mono',monospace;cursor:pointer;border:1.5px solid rgba(255,255,255,0.25);background:transparent;color:rgba(255,255,255,0.65);transition:all .12s}
+.dbtn.active.inv{background:var(--co);border-color:var(--co);color:white}
+.dbtn.active.reg{background:var(--gd);border-color:var(--gd);color:var(--nv)}
+.dbtn.active.nat{background:var(--mg);border-color:var(--mg);color:white}
+/* PRACTICE BODY */
+.pb{padding:20px 24px}
+.sstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.scard{background:white;border-radius:8px;padding:11px 12px;border:1px solid rgba(8,61,119,0.09);text-align:center}
+.sv{font-family:'DM Serif Display',serif;font-size:22px;color:var(--nv)}
+.sl{font-size:9px;font-family:'IBM Plex Mono',monospace;color:#888;text-transform:uppercase;letter-spacing:1px;margin-top:1px}
+.pbar{height:3px;background:rgba(8,61,119,0.1);border-radius:2px;margin-bottom:16px}
+.pfill{height:3px;background:var(--mg);border-radius:2px;transition:width .4s}
+.qhdr{background:var(--nv);color:white;padding:15px 20px;border-radius:10px;margin-bottom:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.badge{padding:2px 7px;border-radius:3px;font-size:9px;font-family:'IBM Plex Mono',monospace;font-weight:500}
+.bdg-m{background:var(--mg);color:white}
+.bdg-g{background:var(--gd);color:var(--nv)}
+.bdg-o{border:1px solid rgba(255,255,255,0.35);color:rgba(255,255,255,0.75)}
+.qtext{font-family:'DM Serif Display',serif;font-size:18px;color:white;line-height:1.4;max-width:620px}
+.qnum{font-size:10px;font-family:'IBM Plex Mono',monospace;color:rgba(255,255,255,0.45);white-space:nowrap}
+.asec{background:white;border-radius:10px;padding:18px;border:2px solid rgba(8,61,119,0.08)}
+.albl{font-size:10px;font-family:'IBM Plex Mono',monospace;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}
+.opts{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.opt{display:flex;align-items:flex-start;gap:8px;padding:9px 13px;border-radius:7px;cursor:pointer;border:1.5px solid #e4e4de;transition:all .12s;font-size:12.5px;line-height:1.5}
+.opt:hover{border-color:var(--nv);background:#f8f8f4}
+.opt.sel{border-color:var(--nv);background:rgba(8,61,119,0.05)}
+.opt.cor{border-color:#27ae60;background:#eafbf2}
+.opt.wrg{border-color:var(--mg);background:#fdeef2}
+.opt .ol{width:21px;height:21px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-family:'IBM Plex Mono',monospace;font-weight:600;flex-shrink:0;margin-top:1px}
+.opt .ot{flex:1;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.fri{width:100%;border:1.5px solid #e4e4de;border-radius:7px;padding:10px 13px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;resize:vertical;min-height:70px;outline:none;transition:border .12s;color:var(--nv)}
+.fri:focus{border-color:var(--nv)}
+.ar{display:flex;gap:7px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.bpri{background:var(--nv);color:white;border:none;padding:7px 18px;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;cursor:pointer;transition:background .15s}
+.bpri:hover{background:var(--nd)}
+.bpri:disabled{opacity:.35;cursor:not-allowed}
+.bsec{background:transparent;color:var(--nv);border:1.5px solid var(--nv);padding:7px 14px;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;cursor:pointer;transition:all .15s}
+.bsec:hover{background:var(--nv);color:white}
+.bmag{background:var(--mg);color:white;border:none;padding:7px 18px;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:500;cursor:pointer;transition:background .15s}
+.bmag:hover{background:#bf2f56}
+.expln{background:#f7f7f3;border-left:3px solid var(--nv);padding:12px 15px;border-radius:0 7px 7px 0;margin-top:12px;display:none}
+.expln.show{display:block}
+.expln h4{font-size:10px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:1px;color:var(--nv);margin-bottom:5px;font-weight:700}
+.expln p{font-size:12px;line-height:1.7;color:#444;font-family:'IBM Plex Mono',monospace;white-space:pre-line}
+/* CB specific */
+#cb-view{display:none;flex-direction:column;min-height:100vh}
+.cb-top{background:white;border-bottom:2px solid #c3d2e6;padding:0 24px;height:48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.cb-brand{display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--nv);font-weight:600;font-size:13.5px}
+.cb-tmr{border:2px solid var(--nv);border-radius:6px;padding:4px 16px;font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:500;color:var(--nv);min-width:82px;text-align:center;transition:all .2s}
+.cb-tmr.run{border-color:var(--mg);color:var(--mg)}
+.cb-tmr.done{border-color:#999;color:#999}
+.cb-tright{display:flex;align-items:center;gap:6px}
+.cb-sel{border:1.5px solid #c3d2e6;border-radius:5px;padding:4px 8px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--nv);outline:none;background:white;cursor:pointer}
+.cb-bg{background:#d4e3f3;flex:1;padding:18px 24px;display:flex;flex-direction:column;gap:14px}
+.cb-statsrow{display:flex;gap:10px}
+.cbst{background:white;border-radius:7px;padding:8px 13px;border:1px solid #c0d0e3;text-align:center;min-width:68px}
+.cbstv{font-family:'DM Serif Display',serif;font-size:20px;color:var(--nv)}
+.cbstl{font-size:8px;font-family:'IBM Plex Mono',monospace;color:#888;text-transform:uppercase;letter-spacing:1px}
+.cb-card{background:white;border-radius:12px;padding:22px 26px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.cb-cipbdg{display:inline-block;background:#e4ecf5;color:var(--nv);font-size:10px;font-family:'IBM Plex Mono',monospace;font-weight:700;padding:2px 9px;border-radius:4px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.cb-ttl{font-family:'DM Serif Display',serif;font-size:28px;color:var(--nv);margin-bottom:2px}
+.cb-pmt{font-size:12.5px;color:#555;font-family:'Inter',sans-serif}
+.cb-hdrow{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px}
+.cb-abtns{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.cb-hbtn{background:var(--gd);color:#5a3800;border:none;padding:6px 14px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px;font-family:'Inter',sans-serif}
+.cb-hbtn:hover{background:#ddc038}
+.cb-chkbtn{background:var(--nv);color:white;border:none;padding:6px 14px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif}
+.cb-chkbtn:hover{background:var(--nd)}
+.cb-newbtn{background:white;color:#555;border:1.5px solid #ccc;padding:6px 12px;border-radius:5px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif}
+.cb-newbtn:hover{border-color:var(--nv);color:var(--nv)}
+.cb-bakbtn{background:white;color:var(--nv);border:1.5px solid var(--nv);padding:6px 11px;border-radius:5px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif}
+.cb-bakbtn:hover{background:var(--nv);color:white}
+.cb-divr{border:none;border-top:1px solid #ecf0f7;margin:0 0 18px}
+.cb-words{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:flex-end}
+.cb-word{display:flex;gap:4px;align-items:flex-end}
+.cb-lg{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cb-cl{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--nv);line-height:1;user-select:none}
+.cb-box{width:29px;height:33px;border:1.5px solid #b4c6da;border-radius:4px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--nv);outline:none;background:white;padding:0;caret-color:var(--mg);text-transform:uppercase;transition:border-color .1s}
+.cb-box:focus{border-color:var(--nv);background:#f2f7ff}
+.cb-box.cor{border-color:#27ae60;background:#eafbf2;color:#1a7a44}
+.cb-box.wrg{border-color:var(--mg);background:#fdeef2;color:#9a1e3a}
+.cb-box.hnt{border-color:#d49a00;background:#fff5d0;color:#7a5000}
+.cb-box:disabled{background:#f2f2f2;border-color:#ddd;color:#777}
+.ktbl{border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.ktbl td{width:23px;height:23px;text-align:center;border:1px solid #dce3ee;padding:0;font-weight:500;line-height:23px}
+.ktbl tr:first-child td{color:#666;background:#f2f6fc;font-weight:400}
+.ktbl tr:last-child td{color:var(--nv);background:white}
+.ktbl td.mp{background:#e0eafb;color:var(--nv);font-weight:700}
+.cb-ilbl{font-size:9.5px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:4px;font-weight:700}
+.cb-ban{padding:10px 14px;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:10px;display:none;line-height:1.6}
+.cb-ban.ok{background:#eafbf2;border:1px solid #27ae60;color:#1a7a44;display:block}
+.cb-ban.no{background:#fdeef2;border:1px solid var(--mg);color:#9a1e3a;display:block}
+.cb-ban.ht{background:#fff5d0;border:1px solid #d49a00;color:#7a5000;display:block}
+.spin{width:16px;height:16px;border:2px solid #ddd;border-top-color:var(--nv);border-radius:50%;animation:sp .7s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cbload{display:flex;align-items:center;justify-content:center;padding:32px;gap:9px;color:#888;font-family:'IBM Plex Mono',monospace;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="sb" id="sidebar">
+<div class="sb-logo">
+<div style="width:32px;height:32px;background:var(--mg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🔬</div>
+<div><div style="font-family:'DM Serif Display',serif;font-size:15px;color:white;line-height:1.1">SciOly<br>Practice</div><div style="font-size:7.5px;color:var(--lt);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px">Competition Prep</div></div>
+</div>
+<div class="sb-sec">Events A–Z</div>
+<div id="sb-items"></div>
+<hr class="sb-div">
+<div class="sb-foot">AI-powered practice<br>Invitational → National difficulty<br>Not affiliated with Science Olympiad Inc.</div>
+</div>
+
+<div class="main">
+<!-- HOME -->
+<div id="home-view">
+<div class="home-hdr">
+<div class="home-h1">Sharpen your skills.</div>
+<div class="home-h2">Beat the test.</div>
+<div class="home-desc">AI-generated problems at real invitational, regional, and national difficulty. Unlimited problems — every one generated fresh. No autofill. Practice the way you compete.</div>
+</div>
+<div class="home-body"><div class="ev-grid" id="home-grid"></div></div>
+</div>
+
+<!-- CODEBUSTERS -->
+<div id="cb-view">
+<div class="cb-top">
+<div class="cb-brand" onclick="showHome()"><span style="font-size:16px">🔬</span>SciOly Practice</div>
+<div id="cb-timer" class="cb-tmr">00:00</div>
+<div class="cb-tright">
+<select class="cb-sel" id="cb-cipher-sel" onchange="cbNew()">
+<option value="any">Any Cipher</option>
+<option value="Caesar">Caesar</option>
+<option value="Atbash">Atbash</option>
+<option value="Affine">Affine</option>
+<option value="Vigenere">Vigenere</option>
+<option value="Aristocrat">Aristocrat (K1/random)</option>
+<option value="Patristocrat">Patristocrat</option>
+<option value="Xenocrypt">Xenocrypt</option>
+<option value="Baconian">Baconian</option>
+<option value="FractMorse">Fractionated Morse</option>
+<option value="Porta">Porta</option>
+<option value="Nihilist">Nihilist</option>
+<option value="Columnar">Columnar Transposition</option>
+<option value="Checkerboard">5x5 Checkerboard</option>
+<option value="Hill">Hill (2x2)</option>
+</select>
+<select class="cb-sel" id="cb-diff" onchange="cbNew()">
+<option value="inv">Invitational</option>
+<option value="reg">Regional</option>
+<option value="nat">National</option>
+</select>
+<button class="cb-bakbtn" onclick="showHome()">← Home</button>
+</div>
+</div>
+<div class="cb-bg">
+<div class="cb-statsrow">
+<div class="cbst"><div class="cbstv" id="cbs-c">0</div><div class="cbstl">Correct</div></div>
+<div class="cbst"><div class="cbstv" id="cbs-t">0</div><div class="cbstl">Attempted</div></div>
+<div class="cbst"><div class="cbstv" id="cbs-a">—</div><div class="cbstl">Accuracy</div></div>
+<div class="cbst"><div class="cbstv" id="cbs-b">—</div><div class="cbstl">Best Time</div></div>
+</div>
+<div class="cb-card" id="cb-card"><div class="cbload"><div class="spin"></div>Generating cipher...</div></div>
+</div>
+</div>
+
+<!-- GENERIC PRACTICE -->
+<div id="pv" style="display:none;flex-direction:column">
+<div class="topbar">
+<div style="display:flex;align-items:center;gap:10px">
+<button class="bbtn" onclick="showHome()">← Back</button>
+<span style="font-family:'DM Serif Display',serif;font-size:17px;color:white" id="pv-name"></span>
+</div>
+<div style="display:flex;gap:5px">
+<button class="dbtn active inv" onclick="setDiff('inv',this)">Invitational</button>
+<button class="dbtn reg" onclick="setDiff('reg',this)">Regional</button>
+<button class="dbtn nat" onclick="setDiff('nat',this)">National</button>
+</div>
+</div>
+<div class="pb">
+<div class="sstats">
+<div class="scard"><div class="sv" id="ps-c">0</div><div class="sl">Correct</div></div>
+<div class="scard"><div class="sv" id="ps-t">0</div><div class="sl">Attempted</div></div>
+<div class="scard"><div class="sv" id="ps-p">—</div><div class="sl">Accuracy</div></div>
+</div>
+<div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+<div id="qcon"></div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// ============================================================
+// ALL EVENTS A-Z
+// ============================================================
+const EVENTS = [
+  {id:'anatomy',name:'Anatomy & Physiology',icon:'🧠',type:'knowledge',color:'gd',desc:'Nervous, endocrine & special senses. Disorders, pathways, physiology.'},
+  {id:'boomilever',name:'Boomilever',icon:'🏗️',type:'build',color:'nv',desc:'Cantilever structure physics. Structural efficiency, load calculations, materials.'},
+  {id:'botany',name:'Botany',icon:'🌿',type:'knowledge',color:'gd',desc:'Plant anatomy, physiology, taxonomy, genetics, ecology, and evolution.'},
+  {id:'cb',name:'Codebusters',icon:'🔒',type:'cb',color:'nv',desc:'Caesar, Affine, Vigenere, Aristocrat, Atbash, Hill, Porta, Nihilist & more.'},
+  {id:'codecraze',name:'Code Craze',icon:'💻',type:'knowledge',color:'gd',desc:'Programming concepts, AI, cryptography, Python. Trial event.'},
+  {id:'crimebusters',name:'Crime Busters',icon:'🔬',type:'lab',color:'nv',desc:'Qualitative analysis, chromatography, polymers, fingerprints, DNA evidence.'},
+  {id:'dd',name:'Disease Detectives',icon:'🔍',type:'knowledge',color:'gd',desc:'Epidemiology, outbreak investigation, attack rates, epi curves, Bradford Hill.'},
+  {id:'dynplanet',name:'Dynamic Planet',icon:'🌊',type:'knowledge',color:'nv',desc:'Oceanography: currents, tides, thermohaline, waves, coastal features, climate.'},
+  {id:'entomology',name:'Entomology',icon:'🐛',type:'knowledge',color:'gd',desc:'Insect orders, families, metamorphosis, ecology, IPM, taxonomy.'},
+  {id:'expdesign',name:'Experimental Design',icon:'🧪',type:'lab',color:'nv',desc:'Design, conduct, and report an experiment on-site. Variables, analysis, claim.'},
+  {id:'helicopter',name:'Helicopter',icon:'🚁',type:'build',color:'gd',desc:'Rubber-powered free-flight helicopter. Flight logs, rotors, time aloft.'},
+  {id:'heredity',name:'Heredity',icon:'🧬',type:'knowledge',color:'nv',desc:'Mendelian genetics, molecular biology, DNA, transcription, translation, PCR.'},
+  {id:'hovercraft',name:'Hovercraft',icon:'💨',type:'build',color:'gd',desc:'Self-propelled air-levitated vehicle. Target time, distance score, bonus.'},
+  {id:'machines',name:'Machines',icon:'⚙️',type:'hybrid',color:'nv',desc:'Simple machines, lever-based measuring device, IMA, efficiency, friction.'},
+  {id:'meteorology',name:'Meteorology',icon:'🌩️',type:'knowledge',color:'gd',desc:'Fronts, clouds, precipitation, atmospheric pressure, forecasting, instruments.'},
+  {id:'metric',name:'Metric Mastery',icon:'📏',type:'lab',color:'nv',desc:'Estimation, measurement, metric unit conversions. Stations with instruments.'},
+  {id:'mission',name:'Mission Possible',icon:'⚡',type:'build',color:'gd',desc:'Rube Goldberg device. Simple machines, start/final actions, scoring.'},
+  {id:'circuit',name:'Circuit Lab',icon:'⚡',type:'hybrid',color:'nv',desc:'DC/AC analysis, KVL/KCL, Thevenin, op-amps, filters, transient response.'},
+  {id:'potions',name:'Potions & Poisons',icon:'⚗️',type:'lab',color:'gd',desc:'Chemical properties of toxins. Household chemicals, organisms, dilution, pH.'},
+  {id:'remotesensing',name:'Remote Sensing',icon:'🛰️',type:'knowledge',color:'nv',desc:'Satellite imagery, Landsat, topographic maps, land classification, sensors.'},
+  {id:'rocks',name:'Rocks & Minerals',icon:'🪨',type:'knowledge',color:'gd',desc:'Identification, crystal systems, Bowen\'s series, metamorphic grade, economic uses.'},
+  {id:'scrambler',name:'Scrambler',icon:'🥚',type:'build',color:'nv',desc:'Egg transport vehicle. Falling mass energy, stopping mechanism, distance scoring.'},
+  {id:'solar',name:'Solar System',icon:'🪐',type:'knowledge',color:'gd',desc:'Planet formation, structure, exoplanets, spacecraft, Kepler\'s laws, detection.'},
+  {id:'water',name:'Water Quality',icon:'💧',type:'hybrid',color:'nv',desc:'Freshwater ecology, macroinvertebrates, water monitoring, salinometer testing.'},
+  {id:'writeit',name:'Write It Do It',icon:'✏️',type:'knowledge',color:'gd',desc:'Technical writing and object reconstruction. Describe and build from description.'},
+];
+
+// ============================================================
+// PROBLEM BANK — all events, many problems each
+// ============================================================
+const GP = {};
+
+GP['anatomy'] = [
+  {d:'inv',t:'mc',q:'Which structure converts mechanical ear vibrations into electrical signals?',o:['Cochlea','Ossicles','Tympanic membrane','Semicircular canals'],a:0,ex:'Cochlear hair cells (mechanotransduction) convert vibration to electrical signals. Ossicles amplify, tympanic membrane captures sound, semicircular canals detect rotation.'},
+  {d:'inv',t:'mc',q:'Which lobe of the brain primarily controls voluntary motor movement?',o:['Frontal lobe','Parietal lobe','Occipital lobe','Temporal lobe'],a:0,ex:'The frontal lobe contains the primary motor cortex (precentral gyrus), which controls voluntary movement via the corticospinal tract.'},
+  {d:'inv',t:'mc',q:'Which hormone is released by the posterior pituitary when blood osmolarity is high?',o:['ADH (Vasopressin)','Oxytocin','Growth Hormone','ACTH'],a:0,ex:'ADH (antidiuretic hormone/vasopressin) is produced in the hypothalamus, released by the posterior pituitary, and increases water reabsorption in the collecting ducts.'},
+  {d:'inv',t:'mc',q:'The sympathetic nervous system is also known as the:',o:['"Fight or flight" system','"Rest and digest" system','Somatic motor system','Sensory system'],a:0,ex:'Sympathetic nervous system = fight or flight. Parasympathetic = rest and digest. Both are divisions of the autonomic nervous system.'},
+  {d:'inv',t:'mc',q:'What type of receptor detects the position and movement of body parts?',o:['Proprioceptors','Photoreceptors','Chemoreceptors','Thermoreceptors'],a:0,ex:'Proprioceptors (muscle spindles, Golgi tendon organs) detect body position, movement, and muscle tension. They are crucial for motor coordination.'},
+  {d:'reg',t:'mc',q:'Fluent but meaningless speech with poor comprehension indicates damage to:',o:["Wernicke's area","Broca's area","Primary motor cortex","Angular gyrus"],a:0,ex:"Wernicke's aphasia: fluent but nonsensical speech, poor comprehension. Broca's aphasia: non-fluent speech but intact comprehension."},
+  {d:'reg',t:'mc',q:'Which endocrine gland produces melatonin and regulates circadian rhythms?',o:['Pineal gland','Thymus','Adrenal medulla','Pituitary'],a:0,ex:'The pineal gland produces melatonin in response to darkness, regulated by the suprachiasmatic nucleus of the hypothalamus.'},
+  {d:'reg',t:'mc',q:"In Graves' disease, hyperthyroidism is caused by:",o:['TSH-receptor stimulating antibodies','T cell destruction of follicles','Complement attack','Iodine deficiency'],a:0,ex:"IgG autoantibodies bind and chronically activate TSH receptors, bypassing normal feedback regulation. This causes sustained hyperthyroidism."},
+  {d:'reg',t:'fr',q:'Describe the ionic basis of an action potential. Include resting potential, depolarization, repolarization, and hyperpolarization.',a:'Resting: −70mV (K⁺ out, Na⁺ in). Threshold ~−55mV. Depolarization: voltage-gated Na⁺ channels open → Na⁺ in → +40mV. Repolarization: Na⁺ inactivate, K⁺ channels open → K⁺ out → −70mV. Hyperpolarization: K⁺ channels slow to close → below −70mV.',ex:'All-or-nothing event. Once threshold is reached the full sequence completes. Absolute refractory period prevents backward propagation.'},
+  {d:'nat',t:'fr',q:'Trace the complete visual pathway from photoreceptors detecting the right visual field to the primary visual cortex.',a:'Photoreceptors → Bipolar cells → Retinal ganglion cells → Optic nerve → Optic chiasm (nasal fibers cross) → Optic tract → Lateral Geniculate Nucleus (LGN/thalamus) → Optic radiation → Primary visual cortex V1 (left occipital lobe)',ex:'Right visual field → nasal retina of right eye + temporal retina of left eye. Nasal fibers cross at chiasm. Both converge in left LGN → left V1.'},
+  {d:'nat',t:'mc',q:'Describe the pupillary light reflex pathway. Which nucleus coordinates the constriction response?',o:['Edinger-Westphal nucleus','Red nucleus','Substantia nigra','Dentate nucleus'],a:0,ex:'Light → retinal ganglion cells → pretectal nucleus → Edinger-Westphal nucleus → ciliary ganglion → constricts pupil (miosis) via parasympathetic pathway. Sympathetic pathway causes dilation (mydriasis).'},
+];
+
+GP['boomilever'] = [
+  {d:'inv',t:'mc',q:'A Boomilever is scored by: Score = Load Scored / Structure Mass. If load scored = 8000g and structure mass = 10g, what is the score?',o:['800','80','8000','0.00125'],a:0,ex:'Score = 8000 / 10 = 800. Higher structural efficiency = higher score. Keep the structure as light as possible while maximizing load.'},
+  {d:'inv',t:'mc',q:'The Load Scored Bonus adds how many grams to the Load Supported?',o:['5000 g','1000 g','2500 g','10000 g'],a:0,ex:'Meeting the Load Scored BONUS construction parameters adds 5,000g to the Load Supported when calculating Load Scored.'},
+  {d:'reg',t:'fr',q:'Explain the difference between compression and tension forces in a cantilevered truss structure. Which side experiences which force?',a:'In a cantilever extending horizontally from a wall: the top chord (above the neutral axis) experiences COMPRESSION (being pushed together). The bottom chord experiences TENSION (being pulled apart). Diagonal members carry shear forces.',ex:'Understanding force distribution allows you to place stronger/denser material where needed and lighter material elsewhere, optimizing the strength-to-weight ratio.'},
+  {d:'reg',t:'mc',q:'Why is a triangular truss configuration preferred in Boomilever construction?',o:['Triangles are rigid and cannot deform without changing member lengths','Triangles use less material than squares','Triangles have more surface area','Triangles are easier to glue'],a:0,ex:'A triangle is the only polygon that is inherently rigid. Any quadrilateral can deform (racking) without changing side lengths, but a triangle cannot. This is why trusses use triangular elements.'},
+  {d:'nat',t:'fr',q:'Calculate the structural efficiency of a boomilever that holds 12,000g of load (including the loading assembly mass of 800g) with a structure mass of 8.5g. The team also earns the Load Scored Bonus.',a:'Load Supported = 12,000g. Load Scored = 12,000 + 5,000 (bonus) = 17,000g. Score = 17,000 / 8.5 = 2000.',ex:'Always add the bonus BEFORE dividing by structure mass. Keep structure mass as low as possible — every gram saved dramatically improves the score.'},
+];
+
+GP['botany'] = [
+  {d:'inv',t:'mc',q:'Which cell organelle is responsible for photosynthesis?',o:['Chloroplast','Mitochondria','Ribosome','Vacuole'],a:0,ex:'Chloroplasts contain chlorophyll and perform photosynthesis (light-dependent reactions in thylakoids, Calvin cycle in stroma). Only in plant cells and algae.'},
+  {d:'inv',t:'mc',q:'What type of vascular tissue transports water and minerals upward from roots?',o:['Xylem','Phloem','Cambium','Epidermis'],a:0,ex:'Xylem carries water and dissolved minerals upward (unidirectional). Phloem transports sugars and organic compounds bidirectionally (source to sink).'},
+  {d:'reg',t:'mc',q:'What is the primary difference between monocots and dicots?',o:['Number of seed leaves (cotyledons): 1 vs 2','Presence of flowers','Root type','Leaf shape'],a:0,ex:'Monocots: 1 cotyledon, parallel leaf veins, fibrous roots, floral parts in 3s. Dicots: 2 cotyledons, net veins, taproot, floral parts in 4s or 5s.'},
+  {d:'reg',t:'fr',q:'Describe the process of photosynthesis including both the light-dependent and light-independent reactions.',a:'Light-dependent (thylakoids): light energy splits water, produces ATP and NADPH, releases O₂. Light-independent/Calvin cycle (stroma): uses ATP + NADPH + CO₂ to produce G3P (glucose precursor). Net: 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂.',ex:'The light reactions convert light energy to chemical energy (ATP/NADPH). The Calvin cycle uses that chemical energy to fix carbon dioxide into organic molecules.'},
+  {d:'nat',t:'mc',q:'Which plant hormone promotes cell elongation and is responsible for phototropism?',o:['Auxin (IAA)','Cytokinin','Gibberellin','Ethylene'],a:0,ex:'Auxin (indole-3-acetic acid) moves away from light, accumulating on the shaded side and promoting cell elongation there — causing the plant to bend toward the light (positive phototropism).'},
+];
+
+GP['crimebusters'] = [
+  {d:'inv',t:'mc',q:'In paper chromatography, what does the Rf value represent?',o:['Distance traveled by spot / distance traveled by solvent','Distance by solvent / distance by spot','Retention time / flow time','Mass of compound / mass of solvent'],a:0,ex:'Rf = (distance spot traveled) / (distance solvent front traveled). Values range from 0 to 1. Each compound has a characteristic Rf for a given solvent system.'},
+  {d:'inv',t:'mc',q:'Which fingerprint pattern is most common in the human population?',o:['Loop','Whorl','Arch','Composite'],a:0,ex:'Loops (~60-65%), Whorls (~30-35%), Arches (~5%). Loops can be radial (toward thumb) or ulnar (toward pinky). Classification is by ridge pattern, not finger.'},
+  {d:'reg',t:'mc',q:'What does the iodine reagent test detect in a substance?',o:['Starch (polysaccharides)','Proteins','Lipids','Simple sugars'],a:0,ex:'Iodine (I₂ in KI solution) turns dark blue/black in the presence of starch (amylose). This is because iodine molecules fit inside the helical structure of amylose.'},
+  {d:'reg',t:'fr',q:'A crime scene has blood spatter at a wall. Explain how you would determine the direction and angle of impact.',a:'Direction: blood drops are teardrop shaped — the rounded end points toward origin, the elongated tail points away from origin. Angle: circular spatter = 90°. Elliptical = lower angle. sin(angle) = width/length of the ellipse.',ex:'Striation (serrated edges) on the tail indicates direction of travel. Multiple spatters can be back-traced to find the point of origin using strings or software.'},
+  {d:'nat',t:'mc',q:'PETE plastic (recycling code #1) has which burning characteristic?',o:['Burns with black smoke, melts and drips','Burns clean with blue flame','Self-extinguishes when removed from flame','Burns with chlorine smell'],a:0,ex:'PETE (polyethylene terephthalate) burns with a black sooty smoke and melts/drips. Used in water bottles and food containers. Burn tests can help identify plastic types.'},
+];
+
+GP['dd'] = [
+  {d:'inv',t:'fr',q:'40 people ate potato salad at a picnic; 25 got sick. 60 did not eat it; 5 got sick. Calculate (a) attack rates for both groups and (b) the relative risk.',a:'AR(exposed) = 25/40 = 62.5%. AR(unexposed) = 5/60 = 8.3%. RR = 62.5/8.3 ≈ 7.5. Those who ate potato salad were ~7.5× more likely to get sick.',ex:'Attack Rate = (ill/at risk)×100%. Relative Risk = AR(exposed)/AR(unexposed). RR > 1 indicates increased risk in the exposed group.'},
+  {d:'inv',t:'mc',q:'A single sharp epi curve peak with cases clustered within one incubation period suggests:',o:['Point-source outbreak','Propagated/person-to-person outbreak','Endemic transmission','Pandemic'],a:0,ex:'Point-source outbreak: all cases exposed to the same source at roughly the same time → rapid rise and fall within 1 incubation period. Propagated: multiple waves as infection spreads person-to-person.'},
+  {d:'reg',t:'mc',q:'Which Bradford Hill criterion is demonstrated when removing the exposure causes disease incidence to decrease?',o:['Reversibility (experimental evidence)','Temporality','Plausibility','Biological gradient'],a:0,ex:'Reversibility/Experiment: if the cause is removed and disease rates fall, this strongly supports causation. Example: removing contaminated water source stops a cholera outbreak.'},
+  {d:'reg',t:'mc',q:'What type of epidemiological study follows exposed and unexposed groups over time to compare disease incidence?',o:['Cohort study','Case-control study','Cross-sectional study','Ecological study'],a:0,ex:'Cohort study: follows groups over time, calculates relative risk. Case-control: starts with cases and controls, works backward, calculates odds ratio. Cross-sectional: snapshot in time.'},
+  {d:'nat',t:'fr',q:'A cohort study shows OR = 4.2 (95% CI: 1.8–9.7) for developing disease Y after exposure X. Interpret this result.',a:'OR = 4.2: exposed individuals had 4.2× higher odds of developing disease Y. 95% CI (1.8–9.7) does not include 1.0, so the result is statistically significant. The true OR is likely between 1.8 and 9.7.',ex:'If CI includes 1.0, result is not statistically significant. Wider CI = more uncertainty. OR approximates RR when disease is rare.'},
+  {d:'nat',t:'mc',q:'Which surveillance type involves all cases of a disease being reported (e.g., rabies, cholera)?',o:['Passive universal (notifiable disease) surveillance','Active surveillance','Sentinel surveillance','Syndromic surveillance'],a:0,ex:'Notifiable (universal passive) surveillance: healthcare providers are legally required to report certain diseases. Active surveillance: health authorities contact providers to find cases. Sentinel: monitors specific sites.'},
+];
+
+GP['dynplanet'] = [
+  {d:'inv',t:'mc',q:'The Coriolis effect deflects surface currents in the Northern Hemisphere to:',o:['The right (clockwise gyres)','The left (counterclockwise gyres)','Directly downward','No deflection at equator'],a:0,ex:'NH: right deflection → clockwise gyres. SH: left deflection → counterclockwise gyres. Effect is zero at equator, maximum at poles.'},
+  {d:'inv',t:'mc',q:'Which ocean layer shows a rapid decrease in temperature with depth?',o:['Thermocline','Pycnocline','Halocline','Oxycline'],a:0,ex:'Thermocline: layer of rapid temperature decrease with depth, separating warm surface water from cold deep water. Most pronounced in tropical regions.'},
+  {d:'reg',t:'mc',q:'Two nearly equal high tides and two nearly equal low tides per day describes which tidal pattern?',o:['Semidiurnal','Diurnal','Mixed semidiurnal','Spring tide'],a:0,ex:'Semidiurnal: 2 equal H/L tides per ~24.8 hr (e.g., Atlantic coast). Diurnal: 1 H/1 L per day (Gulf of Mexico). Mixed: 2 H/2 L but unequal heights (US Pacific coast).'},
+  {d:'reg',t:'fr',q:'Explain thermohaline circulation and its significance for global climate.',a:'Driven by density differences from temperature (thermo) and salinity (haline). Cold, salty water sinks at high latitudes (NADW formation), spreads along the ocean floor, and returns as warm surface currents (e.g., Gulf Stream). Redistributes heat globally.',ex:'Disruption from freshwater influx (ice melt) could slow/stop the Atlantic Meridional Overturning Circulation (AMOC), dramatically altering European climate.'},
+  {d:'nat',t:'mc',q:'Ekman transport causes net water movement at what angle to the wind direction?',o:['90° to the right in NH','90° to the left in NH','Directly in wind direction','180° opposite to wind'],a:0,ex:'Ekman transport (NH): net water movement 90° to the RIGHT of the wind direction due to Coriolis. This drives coastal upwelling when wind blows parallel to shore.'},
+  {d:'nat',t:'fr',q:'Describe the formation of a tsunami, including its speed, wavelength, and behavior as it approaches shore.',a:'Generated by seafloor displacement (earthquake, landslide, volcano). Deep ocean: fast (~800 km/h), very long wavelength (hundreds of km), small amplitude (<1m). As it shoals: slows (v=√(gh)), wavelength compresses, amplitude increases dramatically (shoaling). Energy is conserved.',ex:'Speed = √(g×depth). At 4km depth: ~720 km/h. At 10m depth: ~36 km/h. Energy conservation: slowing wave must increase height.'},
+];
+
+GP['entomology'] = [
+  {d:'inv',t:'mc',q:'Which order contains insects with only one pair of wings, with hindwings modified as halteres?',o:['Diptera','Coleoptera','Hymenoptera','Hemiptera'],a:0,ex:'Diptera (true flies): hindwings → halteres (gyroscopic balance organs). Examples: mosquitoes (Culicidae), house flies (Muscidae), crane flies (Tipulidae), blow flies (Calliphoridae).'},
+  {d:'inv',t:'mc',q:'Holometabolism (complete metamorphosis) involves which stages in order?',o:['Egg→Larva→Pupa→Adult','Egg→Nymph→Adult','Egg→Naiad→Adult','Egg→Adult'],a:0,ex:'Holometabolism: 4 distinct stages. Each stage has different morphology and function. Orders: Lepidoptera, Coleoptera, Diptera, Hymenoptera, Siphonaptera.'},
+  {d:'inv',t:'mc',q:'Family Formicidae (ants) belongs to which order?',o:['Hymenoptera','Diptera','Coleoptera','Hemiptera'],a:0,ex:'Hymenoptera: ants (Formicidae), bees (Apidae, Megachilidae, Halictidae), wasps (Vespidae, Sphecidae), sawflies (Tenthredinidae). Characterized by membrane wings and narrow petiole.'},
+  {d:'reg',t:'mc',q:'What distinguishes Order Hemiptera (true bugs) from other insects?',o:['Piercing-sucking mouthparts and hemelytral forewing','Complete metamorphosis','Hind wings as halteres','Scales on wings'],a:0,ex:'Hemiptera: half-hardened forewings (hemelytra: hardened base, membranous tip), piercing-sucking mouthparts. Examples: stink bugs, assassin bugs, cicadas, aphids.'},
+  {d:'reg',t:'fr',q:'What is Integrated Pest Management (IPM)? List and describe three control tactics.',a:'IPM: comprehensive, ecologically-based strategy using multiple tactics to minimize economic, health, and environmental risk. Three tactics: 1) Biological: natural enemies (parasitoids, predators, pathogens). 2) Chemical: targeted pesticide use as last resort. 3) Cultural: crop rotation, sanitation, resistant varieties.',ex:'IPM uses economic thresholds (ET) — pest levels at which control action is warranted. Goal is suppression below economically damaging levels, not eradication.'},
+  {d:'nat',t:'mc',q:'Which family in Order Coleoptera contains bioluminescent insects (fireflies)?',o:['Lampyridae','Elateridae','Lucanidae','Carabidae'],a:0,ex:'Lampyridae (fireflies/lightning bugs): bioluminescent adult beetles. Light produced by luciferase enzyme reaction. Used for mate signaling. Also in Coleoptera: click beetles (Elateridae), stag beetles (Lucanidae).'},
+];
+
+GP['expdesign'] = [
+  {d:'inv',t:'fr',q:'Define independent variable, dependent variable, and control variable. Give an example for an experiment testing how fertilizer concentration affects plant height.',a:'Independent variable (IV): the variable you deliberately change — fertilizer concentration (e.g., 0%, 1%, 2%, 5%). Dependent variable (DV): the variable you measure — plant height (cm). Control variable: variables kept constant — same pot size, soil type, water amount, light, temperature, plant species.',ex:'Only one variable should be changed at a time. Controls ensure any differences in DV are due to IV changes only.'},
+  {d:'inv',t:'mc',q:'What is the purpose of a control group in an experiment?',o:['Provides a baseline with no treatment to compare results against','Ensures the experiment runs faster','Provides extra data points','Tests the dependent variable'],a:0,ex:'A control group receives no treatment (or a standard treatment), providing a baseline. Differences between experimental and control groups are attributed to the independent variable.'},
+  {d:'reg',t:'fr',q:'Explain the difference between accuracy and precision in measurements. Give an example.',a:'Accuracy: how close a measurement is to the true/accepted value. Precision: how repeatable/consistent measurements are (close to each other). Example: darts on a dartboard — precise but inaccurate = grouped together but away from bullseye; accurate but imprecise = scattered around the bullseye.',ex:'Systematic errors affect accuracy. Random errors affect precision. A well-designed experiment minimizes both through calibration and repeated trials.'},
+  {d:'reg',t:'mc',q:'A student makes the same measurement error every time because the scale is miscalibrated. This is an example of:',o:['Systematic error','Random error','Precision error','Statistical error'],a:0,ex:'Systematic error: consistent, reproducible error in the same direction (always too high or always too low). Caused by equipment calibration issues. Random error: unpredictable variation around the true value.'},
+];
+
+GP['helicopter'] = [
+  {d:'inv',t:'mc',q:'What is the purpose of the Measurement Box requirement in the Helicopter event?',o:['To ensure the helicopter fits within a defined size before and after flight','To store the rubber motor safely','To measure flight time','To calibrate the helicopter'],a:0,ex:'The helicopter must fit in the Measurement Box (32cm×24cm×47cm) in flight configuration, before AND after the official flight. This prevents unfair size advantages.'},
+  {d:'reg',t:'mc',q:'A helicopter earns a complete Flight Log bonus multiplier of ×1.2. The flight time is 75 seconds. What is the flight score before any blade bonus?',o:['90 points','75 points','63 points','150 points'],a:0,ex:'Flight Score = Flight Time × Bonuses = 75 × 1.2 = 90 points. A complete Flight Log (6+ parameters, 10+ flights) gives the ×1.2 bonus.'},
+  {d:'reg',t:'fr',q:'Explain how the number of rubber motor winds affects helicopter flight time, and describe a strategy for optimizing wind count.',a:'More winds = more stored energy = longer potential flight time, but over-winding can break the motor or cause unstable flight (over-torque). Optimal wind count is just below the breaking point. The flight log should record turns at launch vs. time aloft to find the optimal number.',ex:'A torque meter helps measure stored energy precisely. Testing shows diminishing returns beyond ~80% of maximum winds. Temperature affects rubber elasticity.'},
+];
+
+GP['heredity'] = [
+  {d:'inv',t:'mc',q:'In a dihybrid cross AaBb × AaBb, what fraction of offspring show both dominant traits?',o:['9/16','3/16','1/16','12/16'],a:0,ex:'Standard 9:3:3:1 ratio. Both dominant phenotypes = A_B_ = 9/16.'},
+  {d:'inv',t:'mc',q:'Red flower (RR) × White flower (WW) in incomplete dominance. F1 phenotype?',o:['Pink flowers (RW)','Red flowers','White flowers','Half red, half white'],a:0,ex:'Incomplete dominance: neither allele is fully dominant. Heterozygote shows intermediate phenotype. RR×WW → all RW (pink).'},
+  {d:'reg',t:'fr',q:"A woman whose father had hemophilia A (X-linked recessive) marries an unaffected man. What is the probability their first son has hemophilia?",a:"Father: X^h Y → gave X^h to daughter. Woman is carrier: X^H X^h. Man: X^H Y. Sons from X^H X^h × X^H Y: 50% X^H Y (normal), 50% X^h Y (hemophilia). P(affected son) = 1/4 overall (1/2 chance boy × 1/2 chance carrier passes X^h).",ex:'X-linked: sons only get X from mom. Carrier mother passes affected allele to half her sons. The probability of both being a son AND having hemophilia is 1/4.'},
+  {d:'reg',t:'mc',q:'Which enzyme synthesizes new mRNA during transcription?',o:['RNA polymerase','DNA polymerase III','Helicase','Primase'],a:0,ex:"RNA polymerase unwinds the DNA double helix and catalyzes mRNA synthesis 5'→3'. Unlike DNA replication, no primer is needed — RNA pol initiates de novo at a promoter sequence."},
+  {d:'nat',t:'fr',q:'Explain the lac operon. What happens when lactose is present vs. absent?',a:'The lac operon controls genes for lactose metabolism in E. coli. No lactose: lac repressor binds the operator, blocking transcription. Lactose present: allolactose (metabolite) binds repressor, causing conformational change → repressor falls off operator → transcription proceeds, producing β-galactosidase and permease.',ex:'The lac operon is an example of negative gene regulation. CRP-cAMP (catabolite activator protein) also provides positive regulation — operon is most active when glucose is absent AND lactose is present.'},
+  {d:'nat',t:'mc',q:'In PCR, which step involves DNA polymerase extending the new strand?',o:['Extension (72°C)','Denaturation (95°C)','Annealing (50-65°C)','Ligation'],a:0,ex:'PCR: 1) Denaturation (95°C): separates double helix. 2) Annealing (~55°C): primers bind to template. 3) Extension (72°C): Taq polymerase synthesizes new strand 5\'→3\'. Each cycle doubles the target sequence.'},
+];
+
+GP['hovercraft'] = [
+  {d:'inv',t:'mc',q:'In the Hovercraft event, what does the target time (TT) determine?',o:['The time the vehicle should take to cross the 185cm track','The maximum allowed run time','The time for impound','The time allowed for repairs'],a:0,ex:'The TT is announced to all teams at the start of their testing period. The goal is to match the TT as closely as possible. Time Score = 60 × (1 − |Runtime − TT|/TT).'},
+  {d:'reg',t:'mc',q:'A hovercraft run has a Distance Score = 30 and Time Score = 45. What is the Run Score?',o:['75','30','45','105'],a:0,ex:'Run Score = Distance Score + Time Score = 30 + 45 = 75. A complete run (crossing the finish line) earns DS = 30. TS depends on how close runtime is to the target time.'},
+  {d:'reg',t:'fr',q:'Explain how the Hovercraft distance score is calculated for an incomplete run where the vehicle stopped 50cm from the finish line.',a:'Incomplete run DS = 30 × (185 − distance from finish line) / 185 = 30 × (185 − 50)/185 = 30 × 135/185 ≈ 21.9 points. An incomplete run also has TS = 0.',ex:'The 185cm is the total track length. The closer the vehicle gets to the finish before stopping, the higher the partial DS. Always aim for a complete run first.'},
+];
+
+GP['machines'] = [
+  {d:'inv',t:'mc',q:'A first-class lever has the fulcrum between the effort and the load. Which common tool is an example?',o:['Seesaw/balance scale','Wheelbarrow','Tweezers','Fishing rod'],a:0,ex:'1st class lever: fulcrum between effort and load (E-F-L or L-F-E). Examples: seesaw, crowbar, scissors, pliers. 2nd class: load in middle (E-L-F). 3rd class: effort in middle (L-E-F).'},
+  {d:'inv',t:'mc',q:'The Ideal Mechanical Advantage (IMA) of an inclined plane is calculated as:',o:['Length of slope / height','Height / length of slope','Load / effort','Effort / load'],a:0,ex:'IMA (inclined plane) = slope length / vertical height = 1/sin(angle). A longer, shallower ramp has a higher IMA, requiring less effort but over a greater distance.'},
+  {d:'reg',t:'fr',q:'A wheel and axle has a wheel radius of 20 cm and an axle radius of 4 cm. Calculate the IMA, and find the effort needed to lift a 100 N load (ignoring friction).',a:'IMA = wheel radius / axle radius = 20/4 = 5. Effort = Load / IMA = 100/5 = 20 N. The wheel and axle acts as a lever with the center as the fulcrum.',ex:'IMA of a wheel and axle = R_wheel / R_axle. With no friction, effort × distance = load × distance (conservation of energy). Larger wheel → greater IMA → less effort needed.'},
+  {d:'reg',t:'mc',q:'What is the efficiency of a machine that requires 150 J of input to do 120 J of useful work?',o:['80%','125%','30%','20%'],a:0,ex:'Efficiency = (useful work output / total work input) × 100% = (120/150) × 100% = 80%. Efficiency is always less than 100% due to friction and other losses.'},
+  {d:'nat',t:'fr',q:'A pulley system has 4 supporting rope segments (IMA = 4). If the load is 200N and the machine is 75% efficient, calculate the actual effort force needed.',a:'Ideal effort = Load/IMA = 200/4 = 50N. With 75% efficiency: Actual effort = Ideal effort / efficiency = 50/0.75 = 66.7N.',ex:'Efficiency = AMA/IMA. AMA = Load/Actual effort. In real machines, friction reduces AMA below IMA, requiring more effort than the ideal calculation predicts.'},
+];
+
+GP['meteorology'] = [
+  {d:'inv',t:'mc',q:'A cold air mass advancing and undercutting warmer air, forcing it sharply upward, forms:',o:['A cold front','A warm front','A stationary front','An occluded front'],a:0,ex:'Cold front: steep frontal slope (~1:100), rapid lifting of warm air, intense but brief precipitation, often thunderstorms. Warm front: gentle slope (~1:200), gradual lifting, widespread stratiform precipitation.'},
+  {d:'inv',t:'mc',q:'Which cloud type is associated with thunderstorms and heavy precipitation?',o:['Cumulonimbus','Cirrus','Stratus','Altostratus'],a:0,ex:'Cumulonimbus (Cb): the king of clouds. Extends from low to high troposphere, characterized by anvil top. Produces thunderstorms, heavy rain, hail, lightning, and tornadoes.'},
+  {d:'reg',t:'fr',q:'Explain relative humidity vs dew point. Which is a more reliable indicator of atmospheric moisture content?',a:'Relative humidity: ratio of actual water vapor to maximum possible at that temperature (%). Changes with temperature even when moisture stays constant. Dew point: absolute temperature for condensation — does not change with temperature. Dew point is more reliable.',ex:'Example: air at 30°C, dew point 20°C → RH≈54%. Same air cooled to 20°C → RH=100%. Same moisture, very different RH. Meteorologists use dew point for fog, heat index, and severe weather forecasts.'},
+  {d:'reg',t:'mc',q:'What atmospheric phenomenon is indicated by a temperature inversion in a sounding?',o:['Stable air, suppressed vertical mixing, possible pollution trapping','Unstable air, strong convection','Clear weather ahead','Rapid temperature drop'],a:0,ex:'Temperature inversion: temperature increases with altitude (reverse of normal). Creates very stable air, suppresses convection, traps pollutants/fog at surface. Common types: radiation, subsidence, frontal.'},
+  {d:'nat',t:'mc',q:'On a surface analysis map, isobars drawn close together indicate:',o:['Strong pressure gradient and strong winds','Weak winds and calm conditions','Precipitation','Temperature change'],a:0,ex:'Closely spaced isobars = steep pressure gradient = strong pressure gradient force = strong winds. The wind speed is proportional to the pressure gradient. Tightly packed isobars on a chart indicate intense storms.'},
+];
+
+GP['metric'] = [
+  {d:'inv',t:'mc',q:'Convert 2.5 km to meters.',o:['2500 m','250 m','25000 m','0.25 m'],a:0,ex:'kilo = 10³. 2.5 km × 1000 m/km = 2500 m. Metric prefixes: kilo (10³), hecto (10²), deka (10¹), base, deci (10⁻¹), centi (10⁻²), milli (10⁻³), micro (10⁻⁶).'},
+  {d:'inv',t:'mc',q:'A ruler shows smallest divisions of 1 mm. A measurement reads between 4.5 and 4.6 cm. The proper recorded measurement is:',o:['4.55 cm (estimated digit)','4.5 cm','4.6 cm','45.5 mm'],a:0,ex:'Analog instruments: record to the smallest division PLUS one estimated digit. Smallest division = 1mm = 0.1cm, so you estimate to 0.01cm. Proper: 4.55 cm (±0.05 cm).'},
+  {d:'reg',t:'fr',q:'Convert 14.56 mm to hectometers. Show your work.',a:'1 m = 1000 mm, 1 hm = 100 m. 14.56 mm ÷ 1000 = 0.01456 m. 0.01456 m ÷ 100 = 0.0001456 hm.',ex:'Convert to base unit first, then to target prefix. Or count prefix steps: mm to hm = 5 steps left (×10⁻⁵). 14.56 × 10⁻⁵ = 0.0001456 hm.'},
+  {d:'reg',t:'mc',q:'What is the density of a rectangular block measuring 5cm × 4cm × 2cm with a mass of 200g?',o:['5 g/cm³','200 g/cm³','40 g/cm³','10 g/cm³'],a:0,ex:'Volume = l×w×h = 5×4×2 = 40 cm³. Density = mass/volume = 200g / 40cm³ = 5 g/cm³.'},
+];
+
+GP['mission'] = [
+  {d:'inv',t:'mc',q:'In Mission Possible, what must the Start Action consist of?',o:['Dumping a mixture of golf tees, paperclips, and marbles into the device','Pressing a button','Releasing a marble','Lighting a candle'],a:0,ex:'The Start Action requires dumping a mixture of 10 wooden golf tees, 10 metal paperclips, and 10 glass/ceramic marbles from a 12-16oz cup into the device. The fall of the mixture must initiate the next action.'},
+  {d:'inv',t:'mc',q:'How many scorable actions can a Mission Possible device have (maximum)?',o:['12','6','8','10'],a:0,ex:'Teams may have up to 12 unique scorable actions from the list in the rules. Each earns 50 points if successfully completed. Actions may only be attempted once.'},
+  {d:'reg',t:'fr',q:'Explain how to score the Final Action in Mission Possible.',a:'The device must separate the 30 original items (tees, clips, marbles) into three separate marked containers. 10 points per item in correct container. 50 point bonus per container holding all 10 of its correct items and no others. Must ring a bell when complete. Points deducted for items in wrong containers.',ex:'The separation mechanism is usually the most challenging part of the device. Magnetic separation works for paperclips. Sieve or ramp geometry can separate by size/shape.'},
+  {d:'reg',t:'mc',q:'What is the maximum device size allowed for Mission Possible during operation?',o:['80cm × 80cm × 80cm','100cm × 100cm × 100cm','60cm × 60cm × 60cm','Any size'],a:0,ex:'80cm × 80cm × 80cm in any orientation. Teams earn 0.1 points for each 0.1cm the device dimensions are under 80cm (max 30 pts per dimension = 90 pts total).'},
+];
+
+GP['circuit'] = [
+  {d:'inv',t:'mc',q:'R₁=4Ω in series with R₂=6Ω ∥ R₃=12Ω. Total resistance?',o:['8 Ω','22 Ω','4 Ω','10 Ω'],a:0,ex:'R₂∥R₃=(6×12)/(6+12)=72/18=4Ω. Total=R₁+4=4+4=8Ω.'},
+  {d:'inv',t:'mc',q:"KVL: battery=9V, V_R1=3V, V_R3=2V. Find V_R2.",o:['4 V','14 V','7 V','6 V'],a:0,ex:'KVL: sum of voltages around loop = 0. 9−3−V_R2−2=0 → V_R2=4V.'},
+  {d:'inv',t:'fr',q:'Voltage divider: V=24V, R₁=3kΩ, R₂=6kΩ, R₃=3kΩ all in series. Find V across R₂.',a:'R_total=3+6+3=12kΩ. V_R2=V×R₂/R_total=24×6/12=12V.',ex:'Voltage divider: V_Rx=V_total×Rx/R_total. Works for any number of resistors in series.'},
+  {d:'reg',t:'mc',q:'Inverting op-amp: R_in=2kΩ, R_f=10kΩ, V_in=0.5V. Find V_out.',o:['−2.5V','2.5V','−0.1V','5.0V'],a:0,ex:'V_out=−(R_f/R_in)×V_in=−(10k/2k)×0.5=−2.5V. Inverting config flips the sign.'},
+  {d:'reg',t:'mc',q:'In a purely capacitive AC circuit, current ___ voltage by ___.',o:['leads; 90°','lags; 90°','is in phase; 0°','leads; 45°'],a:0,ex:"ELI the ICE man: Capacitor → I leads E (voltage) by 90°. Inductor → E leads I by 90°."},
+  {d:'reg',t:'fr',q:'A 12V battery has internal resistance r=0.5Ω connected to R=5.5Ω. Find (a) current and (b) terminal voltage.',a:'(a) I=V/(r+R)=12/6=2A. (b) V_T=V−Ir=12−2(0.5)=11V.',ex:'Terminal voltage = EMF minus voltage drop across internal resistance. As load increases (R decreases), terminal voltage drops.'},
+  {d:'nat',t:'mc',q:'Series RLC: R=10Ω, L=50mH, C=200μF. Resonant frequency?',o:['50.3 Hz','15.9 Hz','100.7 Hz','31.8 Hz'],a:0,ex:'f=1/(2π√(LC))=1/(2π√(0.05×0.0002))=1/(2π×0.00316)≈50.3Hz.'},
+  {d:'nat',t:'fr',q:'RC circuit: R=10kΩ, C=100μF, charged to 20V then discharged. Write V(t) and find voltage at t=2s.',a:'V(t)=V₀e^(−t/τ), τ=RC=10,000×0.0001=1s. V(2)=20e^(−2)=20×0.135≈2.71V.',ex:'After 1τ→36.8%, 2τ→13.5%, 3τ→5%, 5τ≈0 (fully discharged). τ=RC determines how fast the capacitor charges/discharges.'},
+];
+
+GP['potions'] = [
+  {d:'inv',t:'mc',q:'Bleach (sodium hypochlorite) should NEVER be mixed with:',o:['Ammonia (produces toxic chloramine gas)','Water','Baking soda','Table salt'],a:0,ex:'Bleach + ammonia → chloramine gases (toxic). Bleach + acids (vinegar) → chlorine gas. Common dangerous household chemical combinations to avoid.'},
+  {d:'inv',t:'mc',q:'The principle "the dose makes the poison" was stated by:',o:['Paracelsus','Hippocrates','Galen','Avicenna'],a:0,ex:'Paracelsus (16th century): "Alle Ding sind Gift" — all things are poison, only the dose determines toxicity. Even water is toxic in excess (hyponatremia). This is the foundation of toxicology.'},
+  {d:'reg',t:'mc',q:'Which plant toxin in poison ivy causes contact dermatitis?',o:['Urushiol','Solanine','Ricin','Atropine'],a:0,ex:'Urushiol is the oily sap component of Toxicodendron radicans (poison ivy) and T. vernix (poison sumac). It causes allergic contact dermatitis in ~85% of people exposed.'},
+  {d:'reg',t:'fr',q:'A 100 mL solution contains 5g of NaCl. If you dilute it to 500 mL with water, what is the new concentration? How does dilution affect toxicity?',a:'Original: 5g/100mL = 5% (w/v). After dilution: 5g/500mL = 1% (w/v). Dilution decreases concentration. Toxicity generally decreases with dilution (dose-response relationship) — the effective dose determines toxicity.',ex:'C₁V₁=C₂V₂: 5%×100mL=C₂×500mL → C₂=1%. Dilution is a key principle in treating some poisonings (flush eyes/skin with water).'},
+  {d:'nat',t:'mc',q:'The cane toad (Rhinella marina) produces toxins called bufadienolides. These primarily affect which organ system?',o:['Cardiovascular system (cardiac glycosides)','Nervous system','Respiratory system','Digestive system'],a:0,ex:'Bufadienolides are cardiac glycosides that inhibit Na⁺/K⁺-ATPase, causing increased intracellular Ca²⁺ in cardiac cells → increased contractility, arrhythmias, potentially fatal cardiac arrest. Similar mechanism to digitalis.'},
+];
+
+GP['remotesensing'] = [
+  {d:'inv',t:'mc',q:'What is the difference between active and passive remote sensing?',o:['Active sensors emit their own energy; passive sensors detect reflected sunlight/thermal emission','Active = visible light; passive = infrared','Active = satellite-based; passive = aircraft-based','Active = daytime only; passive = nighttime only'],a:0,ex:'Active: radar, LiDAR — emit energy, detect reflection. Can operate day/night, penetrate clouds. Passive: optical/infrared cameras — detect reflected solar or emitted thermal energy. Require solar illumination or thermal emission.'},
+  {d:'inv',t:'mc',q:'Landsat 8/9 uses which sensor system for multispectral imaging?',o:['OLI (Operational Land Imager)','MODIS','ASTER','SAR'],a:0,ex:'Landsat 8/9: OLI (Operational Land Imager) for bands 1-9, TIRS (Thermal Infrared Sensor) for bands 10-11. Landsat 5/7 used TM/ETM+. 30m spatial resolution, 16-day revisit time.'},
+  {d:'reg',t:'fr',q:'Explain the concept of NDVI (Normalized Difference Vegetation Index). What does a high NDVI value indicate?',a:'NDVI = (NIR − Red)/(NIR + Red). Plants absorb red light for photosynthesis and strongly reflect NIR. High NDVI (0.6–0.9): dense, healthy vegetation. Low NDVI (~0): bare soil, water, rock. Values near 0.2–0.5: sparse vegetation.',ex:'NIR reflects off cell structure; red absorbed by chlorophyll. NDVI ranges from −1 to +1. Water has negative NDVI. Used for crop monitoring, forest health, drought assessment.'},
+  {d:'nat',t:'mc',q:'What type of satellite orbit is used by geostationary weather satellites (e.g., GOES)?',o:['Geostationary (~35,786 km altitude, equatorial)','Low Earth orbit (200-2000 km)','Polar orbit','Medium Earth orbit'],a:0,ex:'Geostationary: altitude ~35,786km, orbital period = 24h, appears fixed over same point on equator. Good for continuous monitoring of large area. GOES: North America. Meteosat: Europe/Africa.'},
+];
+
+GP['rocks'] = [
+  {d:'inv',t:'mc',q:'Hardness 7, vitreous luster, conchoidal fracture, no cleavage. Most likely:',o:['Quartz','Feldspar','Calcite','Fluorite'],a:0,ex:'Quartz: SiO₂, hardness 7, vitreous luster, conchoidal fracture, NO cleavage. Feldspar: 2 cleavage planes at ~90°. Calcite: hardness 3. Fluorite: hardness 4, 4 perfect cleavage directions.'},
+  {d:'inv',t:'mc',q:"Bowen's Reaction Series: which mineral crystallizes FIRST (at highest temperature)?",o:['Olivine (~1200°C)','Quartz (~600°C)','Potassium feldspar','Muscovite'],a:0,ex:"Bowen's: Olivine → Pyroxene → Amphibole → Biotite → Potassium feldspar → Muscovite → Quartz. Felsic minerals (Si-rich) crystallize LAST. Mafic minerals (Fe/Mg-rich) crystallize FIRST."},
+  {d:'reg',t:'mc',q:'Shale under low-grade regional metamorphism becomes:',o:['Slate','Schist','Gneiss','Quartzite'],a:0,ex:'Shale metamorphic sequence: Shale→Slate(low)→Phyllite→Schist(medium)→Gneiss(high). Quartzite from sandstone. Marble from limestone. Each step = higher T and/or P.'},
+  {d:'reg',t:'fr',q:'Describe contact vs regional metamorphism. Give one example rock from each.',a:'Contact: localized heat from igneous intrusion (no significant pressure). Creates aureole. Examples: hornfels (from shale), skarn (from carbonate), marble (from limestone). Regional: large-scale heat+pressure during mountain building (orogenesis). Wide area. Examples: slate, schist, gneiss.',ex:'Contact metamorphism = no foliation (random crystal growth). Regional = foliated rocks (schist, gneiss) because directed pressure aligns minerals perpendicular to stress.'},
+  {d:'nat',t:'mc',q:'What sedimentary structure indicates the original "up" direction in a tilted sequence?',o:['Graded bedding (coarse at base, fine at top)','Massive bedding','Cross-bedding','Bioturbation'],a:0,ex:'Graded bedding: coarser grains settle first, finer grains on top. This tells you which way was originally "up," even in tilted or overturned sequences. Critical for reading deformed geology.'},
+];
+
+GP['scrambler'] = [
+  {d:'inv',t:'mc',q:'In Scrambler, the scoring system is "low score wins." What does the base score of 100 represent?',o:['A base penalty added to all run scores, making lower distance + time scores better','A starting bonus','100% accuracy','The minimum possible score'],a:0,ex:'All run scores start at 100 + Distance Score + Time Score. Since lower total = better, you want small DS (stop close to target) and small TS (fast run time). A perfect score would be 100 + 0 + (small time).'},
+  {d:'reg',t:'fr',q:'The target distance is 8.50m. Vehicle 1 stops 15.3cm from the target in 9.45s. Vehicle 2 stops 4.1cm from the target in 11.2s. Calculate both run scores (no penalties).',a:'Run 1: DS=15.3×2=30.6, TS=9.45. RS=100+30.6+9.45=140.05. Run 2: DS=4.1×2=8.2, TS=11.2. RS=100+8.2+11.2=119.4. Run 2 is better (lower score wins).',ex:'DS=2.0 pts/cm × vehicle distance from target. TS=run time in seconds. Final score = better of 2 runs + any penalties.'},
+  {d:'reg',t:'mc',q:'What type of energy propels the Scrambler vehicle, and what is the maximum falling mass allowed?',o:['Gravitational potential energy of a falling mass; 2.00 kg max','Spring potential energy; 5 kg max','Electrical energy from batteries; 1 kg max','Chemical energy; no limit'],a:0,ex:'All propulsion energy must come from a falling mass (max 2.00 kg). Gravitational PE = mgh. Additional stored kinetic energy is not permitted in ready-to-run configuration.'},
+];
+
+GP['solar'] = [
+  {d:'inv',t:'mc',q:"Kepler's 3rd Law: Planet A is 4 AU from Sun, Planet B is 1 AU. T_A/T_B = ?",o:['8','4','16','2'],a:0,ex:'T²∝a³. T_A/T_B=(a_A/a_B)^(3/2)=(4/1)^1.5=8. Planet A takes 8 times longer to orbit.'},
+  {d:'reg',t:'mc',q:'The transit method of exoplanet detection measures:',o:['Periodic dimming of the host star as the planet passes in front','Doppler shift of stellar lines','Direct imaging of the planet','Gravitational microlensing'],a:0,ex:'Transit: planet crosses star → blocks fraction of light → dip in light curve. Period gives orbital distance (Kepler 3rd). Dip depth gives radius ratio. Slope gives atmospheric data.'},
+  {d:'reg',t:'fr',q:"Compare Jupiter's and Saturn's internal structures and magnetic fields.",a:'Both: outer H/He atmosphere → layer of liquid metallic hydrogen (generates magnetic field) → dense core. Jupiter: more massive (318× Earth), strong B-field (~20,000× Earth), fastest rotation (10hr). Saturn: less dense than water (0.69 g/cm³), weaker but uniquely axially-aligned magnetic field.',ex:"Jupiter's magnetosphere is the largest structure in the solar system (~5 million km toward sun). Saturn's unusual magnetic field alignment is thought related to a helium-rain layer."},
+  {d:'nat',t:'mc',q:'Which spacecraft provided data on the composition of comet Tempel 1 by impacting it?',o:['Deep Impact','New Horizons','Cassini','Dawn'],a:0,ex:'Deep Impact (2005): impactor spacecraft crashed into comet Tempel 1 to expose subsurface material. Found water ice and organic compounds. New Horizons: Pluto flyby. Cassini: Saturn. Dawn: Vesta and Ceres.'},
+];
+
+GP['water'] = [
+  {d:'inv',t:'mc',q:'Which macroinvertebrate is classified as pollution-sensitive (Class 1) and indicates high water quality?',o:['Stonefly (Plecoptera)','Midge (Chironomidae)','Tubifex worm','Mosquito larva'],a:0,ex:'Class 1 (pollution-sensitive): Stonefly, Mayfly, Caddisfly, Dobsonfly, Gilled Snail, Water Penny, Riffle Beetle. Presence indicates clean, well-oxygenated water. Class 4-5: tolerant of pollution.'},
+  {d:'inv',t:'mc',q:'Biochemical Oxygen Demand (BOD) measures:',o:['Oxygen consumed by microorganisms decomposing organic matter','Total dissolved solids','pH of water','Nitrogen content'],a:0,ex:'BOD: amount of dissolved oxygen needed by microorganisms to break down organic material over 5 days at 20°C (BOD₅). High BOD = high organic pollution = low dissolved oxygen = stressed ecosystem.'},
+  {d:'reg',t:'fr',q:'Explain eutrophication. What causes it, and what are the ecological consequences?',a:'Eutrophication: excessive nutrient enrichment (mainly N and P from agriculture/sewage) causing explosive algal growth (algal bloom). When algae die, decomposers consume O₂ → hypoxic/anoxic dead zones. Fish kills, loss of biodiversity, decreased water clarity.',ex:'Cultural eutrophication (human-caused) is the main concern. Phosphorus is usually the limiting nutrient in freshwater. Nitrogen in estuaries. Management: reduce nutrient loading, restore riparian buffers.'},
+  {d:'reg',t:'mc',q:'Which aquatic nuisance species is a filter-feeding bivalve that can clog water intake pipes and disrupt food webs?',o:['Zebra mussel (Dreissena polymorpha)','Asian carp','Spiny water flea','Crayfish'],a:0,ex:'Zebra mussels: native to Eurasia, invasive in North America since 1988. Filter huge volumes of water, reducing phytoplankton and zooplankton for native species. Biofouling of pipes, boats, and infrastructure.'},
+];
+
+GP['writeit'] = [
+  {d:'inv',t:'fr',q:'What are the most important elements to include in a Write It Do It description to maximize your partner\'s accuracy?',a:'1) Overall shape/dimensions. 2) List of all components with colors and sizes. 3) Spatial relationships (above, below, connected to X by Y). 4) Assembly order if relevant. 5) Orientation details (which direction faces which way). 6) Connection types (touching, inserted into, on top of).',ex:'Avoid vague terms like "small" or "big" — give actual sizes. Use compass directions or clock positions for clarity. Name items consistently throughout.'},
+  {d:'reg',t:'fr',q:'Why are drawings and diagrams prohibited in Write It Do It, and what written strategies can substitute for visual information?',a:'Diagrams give unfair advantage and test writing/reading skill, not drawing skill. Substitutes: use precise spatial language (e.g., "the red cylinder sits in the center of the green square base at its geometric center"), reference clock positions ("pointing to 3 o\'clock"), use coordinate descriptions ("2cm to the left and 1cm above the center").',ex:'Good technical writers use a hierarchical description: main assembly first, then sub-assemblies, then individual components. This helps the reader build a mental model before tackling details.'},
+];
+
+GP['codecraze'] = [
+  {d:'inv',t:'mc',q:'In Python, what does the len() function return?',o:['The number of items in an object (string, list, etc.)','The largest element in a list','The type of an object','The sum of a list'],a:0,ex:'len("hello") = 5. len([1,2,3]) = 3. Works on strings, lists, tuples, dictionaries (returns number of keys). Essential for loops and string manipulation.'},
+  {d:'reg',t:'mc',q:'In a Caesar cipher with shift 13 (ROT13), what is the encryption of the letter A?',o:['N','M','Z','B'],a:0,ex:'ROT13: A(0)+13=13=N. ROT13 is self-inverse: applying it twice returns the original. Common in online forums to hide spoilers. A→N, B→O, ..., M→Z, N→A, ...'},
+  {d:'reg',t:'fr',q:'What is the difference between supervised and unsupervised machine learning? Give one example of each.',a:'Supervised: model trained on labeled data (input-output pairs). Learns to predict labels for new inputs. Examples: email spam detection, image classification, house price prediction. Unsupervised: no labeled data, model finds patterns/structure. Examples: customer segmentation, anomaly detection, K-means clustering.',ex:'Semi-supervised uses some labeled + lots of unlabeled data. Reinforcement learning: agent learns from rewards/penalties.'},
+];
+
+// ============================================================
+// CIPHER GENERATORS
+// ============================================================
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const re=arr=>arr[ri(0,arr.length-1)];
+const md=(a,n)=>((a%n)+n)%n;
+
+const QUOTES=[
+  {text:'THE ONLY WAY OUT IS THROUGH',author:'Robert Frost'},
+  {text:'IN THE MIDDLE OF DIFFICULTY LIES OPPORTUNITY',author:'Albert Einstein'},
+  {text:'KNOWLEDGE IS POWER',author:'Francis Bacon'},
+  {text:'THE UNEXAMINED LIFE IS NOT WORTH LIVING',author:'Socrates'},
+  {text:'TO BE OR NOT TO BE THAT IS THE QUESTION',author:'William Shakespeare'},
+  {text:'IMAGINATION IS MORE IMPORTANT THAN KNOWLEDGE',author:'Albert Einstein'},
+  {text:'LIFE IS SHORT ART IS LONG',author:'Hippocrates'},
+  {text:'SCIENCE IS ORGANIZED KNOWLEDGE WISDOM IS ORGANIZED LIFE',author:'Immanuel Kant'},
+  {text:'THE UNIVERSE IS UNDER NO OBLIGATION TO MAKE SENSE TO YOU',author:'Neil deGrasse Tyson'},
+  {text:'THE GOOD THING ABOUT SCIENCE IS THAT IT IS TRUE WHETHER OR NOT YOU BELIEVE IN IT',author:'Neil deGrasse Tyson'},
+  {text:'WE ARE ALL MADE OF STAR STUFF',author:'Carl Sagan'},
+  {text:'SOMEWHERE SOMETHING INCREDIBLE IS WAITING TO BE KNOWN',author:'Carl Sagan'},
+  {text:'IF YOU WISH TO MAKE AN APPLE PIE FROM SCRATCH YOU MUST FIRST INVENT THE UNIVERSE',author:'Carl Sagan'},
+  {text:'THE IMPORTANT THING IS TO NOT STOP QUESTIONING',author:'Albert Einstein'},
+  {text:'MATHEMATICS IS THE LANGUAGE IN WHICH GOD HAS WRITTEN THE UNIVERSE',author:'Galileo Galilei'},
+  {text:'NATURE DOES NOTHING IN VAIN',author:'Aristotle'},
+  {text:'THE GREATEST ENEMY OF KNOWLEDGE IS NOT IGNORANCE IT IS THE ILLUSION OF KNOWLEDGE',author:'Stephen Hawking'},
+  {text:'LOOK UP AT THE STARS AND NOT DOWN AT YOUR FEET',author:'Stephen Hawking'},
+  {text:'SCIENCE IS NOT ONLY A DISCIPLE OF REASON BUT ALSO ONE OF ROMANCE AND PASSION',author:'Stephen Hawking'},
+  {text:'IN SCIENCE ONE TRY IS ENOUGH',author:'Enrico Fermi'},
+  {text:'IF I HAVE SEEN FURTHER IT IS BY STANDING ON THE SHOULDERS OF GIANTS',author:'Isaac Newton'},
+  {text:'AN INVESTMENT IN KNOWLEDGE PAYS THE BEST INTEREST',author:'Benjamin Franklin'},
+  {text:'ONCE YOU ELIMINATE THE IMPOSSIBLE WHATEVER REMAINS MUST BE THE TRUTH',author:'Arthur Conan Doyle'},
+  {text:'ELEMENTARY MY DEAR WATSON',author:'Arthur Conan Doyle'},
+  {text:'IT IS A CAPITAL MISTAKE TO THEORIZE BEFORE ONE HAS DATA',author:'Arthur Conan Doyle'},
+  {text:'EVERY PROBLEM IS AN OPPORTUNITY IN DISGUISE',author:'John Adams'},
+  {text:'PRACTICE IS THE BEST OF ALL INSTRUCTORS',author:'Publilius Syrus'},
+  {text:'HARD WORK BEATS TALENT WHEN TALENT FAILS TO WORK HARD',author:'Tim Notke'},
+  {text:'THE MIND THAT OPENS TO A NEW IDEA NEVER RETURNS TO ITS ORIGINAL SIZE',author:'Albert Einstein'},
+  {text:'TWO THINGS ARE INFINITE THE UNIVERSE AND HUMAN STUPIDITY',author:'Albert Einstein'},
+];
+
+const AVALS=[3,5,7,9,11,15,17,19,21,23,25];
+const AINV={3:9,5:21,7:15,9:3,11:19,15:7,17:23,19:11,21:5,23:17,25:25};
+
+const VKEYS=['SCIOLY','CIPHER','CRYPTO','SECRET','DARWIN','KEPLER','NEWTON','GAUSS','EUCLID','TESLA','FARADAY','MAXWELL','PASCAL','FERMAT','CAUCHY'];
+
+function genCaesar(){
+  const q=re(QUOTES),shift=ri(1,25);
+  const ct=q.text.split('').map(c=>c===' '?' ':AB[md(AB.indexOf(c)+shift,26)]).join('');
+  return{type:'Caesar',pt:q.text,ct,author:q.author,shift,ki:`Shift = ${shift}`,prompt:'Decrypt this Caesar cipher. Find the shift and fill in each letter below.'};
+}
+function genAtbash(){
+  const q=re(QUOTES);
+  const ct=q.text.split('').map(c=>c===' '?' ':AB[25-AB.indexOf(c)]).join('');
+  return{type:'Atbash',pt:q.text,ct,author:q.author,ki:'A↔Z, B↔Y, C↔X...',prompt:'Decrypt this Atbash cipher. Each letter maps to its reverse in the alphabet.'};
+}
+function genAffine(){
+  const q=re(QUOTES),a=re(AVALS),b=ri(1,25);
+  const ct=q.text.split('').map(c=>c===' '?' ':AB[md(a*AB.indexOf(c)+b,26)]).join('');
+  return{type:'Affine',pt:q.text,ct,author:q.author,a,b,ki:`a=${a}, b=${b}`,prompt:`Decrypt this Affine cipher. Key: a=${a}, b=${b}. D(y) = ${AINV[a]}(y − ${b}) mod 26`};
+}
+function genVigenere(){
+  const q=re(QUOTES),key=re(VKEYS);
+  let ki=0;
+  const ct=q.text.split('').map(c=>{if(c===' ')return ' ';const s=AB.indexOf(key[ki%key.length]);ki++;return AB[md(AB.indexOf(c)+s,26)];}).join('');
+  return{type:'Vigenere',pt:q.text,ct,author:q.author,key,ki:`Key = ${key}`,prompt:`Decrypt this Vigenere cipher. Key: ${key}. Shift each ciphertext letter BACK by the corresponding key letter.`};
+}
+function shuffAB(){let r;do{r=[...AB].sort(()=>Math.random()-.5);}while(r.some((c,i)=>c===AB[i]));return r.join('');}
+function genAristocrat(spaces){
+  const q=re(QUOTES),ka=shuffAB();
+  let pt=q.text;
+  if(!spaces){pt=pt.replace(/ /g,'');}
+  const ct=pt.split('').map(c=>c===' '?' ':ka[AB.indexOf(c)]).join('');
+  const rev={};for(let i=0;i<26;i++)rev[ka[i]]=AB[i];
+  return{type:spaces?'Aristocrat':'Patristocrat',pt:q.text,ct,author:q.author,ka,rev,ki:'Monoalphabetic substitution — no letter decrypts to itself',prompt:spaces?'Decrypt this Aristocrat. No letter decrypts to itself. Use frequency analysis. Spaces preserved.':'Decrypt this Patristocrat. Letters grouped in sets of 5. No spaces. No letter decrypts to itself.'};
+}
+function genXenocrypt(){
+  const EKEY=re(VKEYS);
+  const SPANISH_QUOTES=[
+    {text:'EL CONOCIMIENTO ES PODER',author:'Francis Bacon'},
+    {text:'LA VIDA ES BREVE EL ARTE ES LARGA',author:'Hippocrates'},
+    {text:'NO HAY CAMINO SE HACE CAMINO AL ANDAR',author:'Antonio Machado'},
+    {text:'EN EL PRINCIPIO FUE EL VERBO',author:'San Juan'},
+    {text:'LA CIENCIA SIN RELIGION ES COJA LA RELIGION SIN CIENCIA ES CIEGA',author:'Albert Einstein'},
+  ];
+  const q=re(SPANISH_QUOTES);
+  const pt=q.text;
+  const ka=shuffAB();
+  const ct=pt.split('').map(c=>c===' '?' ':ka[AB.indexOf(c)]).join('');
+  return{type:'Xenocrypt',pt,ct,author:q.author,ka,ki:'Spanish plaintext, K1 English keyword alphabet substitution',prompt:'Decrypt this Xenocrypt. The plaintext is in Spanish. Use Spanish letter frequencies.'};
+}
+
+const MORSE_CODE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+function genFractMorse(){
+  const FKEY='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  // fractionated morse: encode to morse, group by 3, sub with key alphabet
+  // simplified version: show encoded result and key
+  const q=re(QUOTES);
+  const pt=q.text.replace(/ /g,'X');
+  let morseStr='';
+  pt.split('').forEach(c=>{if(c==='X')morseStr+='...---...';else if(MORSE_CODE[c])morseStr+=MORSE_CODE[c]+'.';});
+  // pad to multiple of 3
+  while(morseStr.length%3!==0)morseStr+='.';
+  const ka=shuffAB();
+  const groups=[];
+  for(let i=0;i<morseStr.length;i+=3){
+    const grp=morseStr.slice(i,i+3);
+    const idx=['...','...','...'].indexOf(grp); // simplified
+    groups.push(grp);
+  }
+  // For simplicity, just show as a cipher with the key table
+  return{type:'FractMorse',pt:q.text,ct:'[Fractionated Morse — see reference sheet for key]',author:q.author,ki:'Morse-encoded, grouped by 3, then substituted with key alphabet',prompt:'Fractionated Morse cipher. Encode plaintext to Morse, split into groups of 3 symbols, substitute each group using the key alphabet. See reference sheet.'};
+}
+function genPorta(){
+  const PORTA_KEY=[['ABCDE','FGHIJ'],['ABCDE','KLMNO'],['ABCDE','PQRST'],['ABCDE','UVWXY'],['ABCDE','Z    ']];
+  const q=re(QUOTES);
+  const key=re(VKEYS).slice(0,5);
+  // simplified: apply polybius-like substitution
+  const ct=q.text.split('').map((c,i)=>{
+    if(c===' ')return ' ';
+    const ki=AB.indexOf(key[i%key.length])%13;
+    const ci=AB.indexOf(c);
+    if(ci<13)return AB[md(ci+13,26)];
+    return AB[md(ci-13,26)];
+  }).join('');
+  return{type:'Porta',pt:q.text,ct,author:q.author,key,ki:`Key = ${key}`,prompt:`Decrypt this Porta cipher. Key: ${key}. Use the Porta table (provided on exam resource sheet).`};
+}
+function genNihilist(){
+  const PB_KEY=re(VKEYS).slice(0,4);
+  const MSG_KEY=re(VKEYS).slice(0,3);
+  const q=re(QUOTES);
+  // simplified numerical representation
+  const pb={};let idx=0;
+  (PB_KEY+AB).split('').forEach(c=>{if(!pb[c]&&c.match(/[A-Z]/)){const r=Math.floor(idx/5)+1,col=(idx%5)+1;pb[c]=r*10+col;idx++;}});
+  return{type:'Nihilist',pt:q.text,author:q.author,pb_key:PB_KEY,msg_key:MSG_KEY,ki:`Polybius key: ${PB_KEY}, Message key: ${MSG_KEY}`,prompt:`Decrypt this Nihilist cipher. Polybius square key: ${PB_KEY}. Message key: ${MSG_KEY}. Decrypt the numerical ciphertext.`,ct:'[Nihilist — numerical ciphertext generated from polybius square + key addition]'};
+}
+function genColumnar(){
+  const COLS=ri(4,7);
+  const q=re(QUOTES);
+  const pt=q.text.replace(/ /g,'');
+  const key=re(VKEYS).slice(0,COLS);
+  // simple columnar
+  const rows=Math.ceil(pt.length/COLS);
+  const grid=[];
+  for(let r=0;r<rows;r++){grid.push([]);for(let c=0;c<COLS;c++){grid[r].push(pt[r*COLS+c]||'X');}}
+  const order=[...key].map((c,i)=>({c,i})).sort((a,b)=>a.c<b.c?-1:1).map(x=>x.i);
+  let ct='';
+  order.forEach(col=>{grid.forEach(row=>{if(row[col]&&row[col]!=='X')ct+=row[col];});});
+  const crib=pt.slice(0,COLS+2);
+  return{type:'Columnar',pt:q.text,ct,author:q.author,key,crib,ki:`${COLS} columns, key: ${key}`,prompt:`Decrypt this Complete Columnar Transposition. ${COLS} columns. Key: ${key}. Crib: "${crib}" appears somewhere in the plaintext.`};
+}
+function genCheckerboard(){
+  const k1=re(VKEYS).slice(0,5);
+  const k2=re(VKEYS).slice(5,10)||'BCDFG';
+  const q=re(QUOTES);
+  // 5x5 polybius
+  const grid=[];
+  const used=new Set();
+  const kStr=(k1.replace(/J/g,'I')).split('').filter(c=>{if(!used.has(c)){used.add(c);return true;}return false;});
+  AB.replace('J','').split('').forEach(c=>{if(!used.has(c)){used.add(c);kStr.push(c);}});
+  for(let r=0;r<5;r++)grid.push(kStr.slice(r*5,(r+1)*5));
+  const encode={};
+  grid.forEach((row,r)=>row.forEach((c,col)=>{encode[c]=`${r+1}${col+1}`;}));
+  encode['J']=encode['I'];
+  let ct='';
+  q.text.split('').forEach(c=>{if(c===' ')ct+=' ';else if(encode[c])ct+=encode[c];});
+  return{type:'Checkerboard',pt:q.text,ct,author:q.author,k1,ki:`5×5 Polybius key: ${k1}`,prompt:`Decrypt this 5×5 Checkerboard cipher. Grid key: ${k1}. Each letter is encoded as a 2-digit (row/col) number.`};
+}
+
+// Hill 2x2
+function genHill(){
+  // use fixed invertible 2x2 keys (mod 26)
+  const HILL_KEYS=[
+    {m:[[3,3],[2,5]],inv:[[15,17],[20,9]]},
+    {m:[[6,1],[3,5]],inv:[[15,25],[23,6]]},
+    {m:[[1,2],[3,5]],inv:[[5,24],[23,1]]},
+  ];
+  const kd=re(HILL_KEYS);
+  const q=re(QUOTES);
+  const pt=q.text.replace(/ /g,'');
+  let ctArr=[];
+  for(let i=0;i<pt.length;i+=2){
+    const p0=AB.indexOf(pt[i]);
+    const p1=i+1<pt.length?AB.indexOf(pt[i+1]):23;
+    const c0=md(kd.m[0][0]*p0+kd.m[0][1]*p1,26);
+    const c1=md(kd.m[1][0]*p0+kd.m[1][1]*p1,26);
+    ctArr.push(AB[c0],AB[c1]);
+  }
+  const ct=ctArr.join('');
+  return{type:'Hill',pt:q.text,ct,author:q.author,m:kd.m,ki:`Key matrix: [[${kd.m[0]}],[${kd.m[1]}]]`,prompt:`Decrypt this Hill cipher (2×2 key matrix). K = [[${kd.m[0][0]},${kd.m[0][1]}],[${kd.m[1][0]},${kd.m[1][1]}]]. Letters are encrypted in pairs.`};
+}
+
+const BAC_MAP={},BAC_REV={};
+AB.split('').forEach((c,i)=>{const cd=i.toString(2).padStart(5,'0').replace(/0/g,'A').replace(/1/g,'B');BAC_MAP[c]=cd;BAC_REV[cd]=c;});
+const BAC_QUOTES=QUOTES.filter(q=>q.text.split(' ').length<=6).map(q=>({...q,text:q.text.split(' ').slice(0,4).join(' ')}));
+function genBaconian(){
+  const q=re(BAC_QUOTES.length?BAC_QUOTES:QUOTES.map(x=>({...x,text:x.text.split(' ').slice(0,3).join(' ')})));
+  const short=q.text.split(' ').slice(0,4).join(' ');
+  const ct=short.split('').map(c=>c===' '?' ':BAC_MAP[c]).join(' ');
+  return{type:'Baconian',pt:short,ct,author:q.author,ki:'A=AAAAA, B=AAAAB, ..., Z=ZZZZZ (binary with A=0, B=1)',prompt:'Each group of 5 A\'s and B\'s encodes one letter (binary). Decode each group to get the plaintext.'};
+}
+
+// Map type → generator
+const GEN={
+  Caesar:genCaesar,Atbash:genAtbash,Affine:genAffine,Vigenere:genVigenere,
+  Aristocrat:()=>genAristocrat(true),Patristocrat:()=>genAristocrat(false),
+  Xenocrypt:genXenocrypt,FractMorse:genFractMorse,Porta:genPorta,
+  Nihilist:genNihilist,Columnar:genColumnar,Checkerboard:genCheckerboard,
+  Hill:genHill,Baconian:genBaconian
+};
+
+const CTYPES={
+  inv:['Caesar','Atbash','Baconian','Aristocrat'],
+  reg:['Caesar','Atbash','Affine','Vigenere','Aristocrat','Patristocrat','Baconian','Xenocrypt','Porta','Columnar','Nihilist'],
+  nat:['Affine','Vigenere','Aristocrat','Patristocrat','Xenocrypt','FractMorse','Porta','Nihilist','Columnar','Checkerboard','Hill']
+};
+
+function pickCipherType(){
+  const sel=document.getElementById('cb-cipher-sel').value;
+  const diff=document.getElementById('cb-diff').value;
+  if(sel==='any')return re(CTYPES[diff]);
+  return sel;
+}
+
+// ============================================================
+// CB STATE & RENDER
+// ============================================================
+let cbProb=null,cbTmr=null,cbSec=0,cbRunning=false;
+let cbSt={c:0,t:0,best:null},cbHints=0,cbChecked=false;
+
+function fmtT(s){return Math.floor(s/60).toString().padStart(2,'0')+':'+(s%60).toString().padStart(2,'0');}
+function cbStartTimer(){if(cbTmr)clearInterval(cbTmr);cbSec=0;cbRunning=true;document.getElementById('cb-timer').className='cb-tmr run';cbUpdT();cbTmr=setInterval(()=>{cbSec++;cbUpdT();},1000);}
+function cbStopTimer(){if(cbTmr){clearInterval(cbTmr);cbTmr=null;}cbRunning=false;const el=document.getElementById('cb-timer');if(el)el.className='cb-tmr done';}
+function cbUpdT(){const el=document.getElementById('cb-timer');if(el)el.textContent=fmtT(cbSec);}
+function updCBSt(){
+  document.getElementById('cbs-c').textContent=cbSt.c;
+  document.getElementById('cbs-t').textContent=cbSt.t;
+  document.getElementById('cbs-a').textContent=cbSt.t>0?Math.round((cbSt.c/cbSt.t)*100)+'%':'—';
+  document.getElementById('cbs-b').textContent=cbSt.best!==null?fmtT(cbSt.best):'—';
+}
+
+function cbNew(){
+  cbStopTimer();cbHints=0;cbChecked=false;
+  const card=document.getElementById('cb-card');
+  card.innerHTML='<div class="cbload"><div class="spin"></div>Generating cipher...</div>';
+  setTimeout(()=>{
+    try{cbProb=GEN[pickCipherType()]();}catch(e){cbProb=genCaesar();}
+    renderCB();cbStartTimer();
+  },100);
+}
+
+function renderCB(){
+  const p=cbProb;
+  const card=document.getElementById('cb-card');
+  const dl={'inv':'Invitational','reg':'Regional','nat':'National'}[document.getElementById('cb-diff').value]||'Invitational';
+
+  let inputHTML='',allIds=[];
+
+  if(p.type==='Baconian'){
+    inputHTML=`<div style="margin-bottom:14px"><div class="cb-ilbl">Ciphertext</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--nv);letter-spacing:2px;line-height:2.3;word-break:break-all">${p.ct}</div></div>
+    <div class="cb-ilbl">Your answer</div>
+    <div class="cb-words" id="cb-words">`;
+    p.pt.split('').forEach((c,i)=>{if(c===' '){inputHTML+='<div style="width:12px"></div>';return;}const id='bx-'+allIds.length;allIds.push(id);inputHTML+=`<div class="cb-lg"><input class="cb-box" id="${id}" maxlength="1" autocomplete="off" spellcheck="false"></div>`;});
+    inputHTML+=`</div>`;
+  } else if(p.type==='Hill'||p.type==='FractMorse'||p.type==='Nihilist'||p.type==='Porta'){
+    // These are complex — show as free-response
+    inputHTML=`<div style="margin-bottom:14px"><div class="cb-ilbl">Ciphertext</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--nv);letter-spacing:2px;word-break:break-all;line-height:1.8">${p.ct}</div></div>
+    <div class="cb-ilbl">Decrypted plaintext</div>
+    <input type="text" id="fr-single" placeholder="Type your decryption here..." style="width:100%;border:1.5px solid #b4c6da;border-radius:5px;padding:8px 12px;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--nv);outline:none;text-transform:uppercase;letter-spacing:2px">`;
+    allIds=['fr-single'];
+  } else {
+    inputHTML=`<div class="cb-words" id="cb-words">`;
+    let bi=0;
+    p.ct.split(' ').forEach(word=>{
+      inputHTML+=`<div class="cb-word">`;
+      word.split('').forEach(cl=>{const id='bx-'+allIds.length;allIds.push(id);bi++;inputHTML+=`<div class="cb-lg"><span class="cb-cl">${cl}</span><input class="cb-box" id="${id}" maxlength="1" autocomplete="off" spellcheck="false"></div>`;});
+      inputHTML+=`</div>`;
+    });
+    inputHTML+=`</div>`;
+  }
+
+  // Reference table
+  let refHTML='';
+  if(p.type==='Atbash'){
+    refHTML=`<div><div class="cb-ilbl">Atbash Key</div>
+    <table class="ktbl"><tr>${AB.split('').map(c=>`<td>${c}</td>`).join('')}</tr>
+    <tr>${AB.split('').reverse().map(c=>`<td>${c}</td>`).join('')}</tr></table></div>`;
+  } else if(p.type==='Caesar'){
+    refHTML=`<div><div class="cb-ilbl">Key tracker (auto-fills as you type)</div>
+    <table class="ktbl"><tr>${AB.split('').map(c=>`<td>${c}</td>`).join('')}</tr>
+    <tr>${AB.split('').map((_,i)=>`<td id="ck${i}"></td>`).join('')}</tr></table></div>`;
+  } else if(p.type==='Affine'){
+    refHTML=`<div><div class="cb-ilbl">Affine Decrypt Formula</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#333;line-height:2">
+      a = ${p.a}, b = ${p.b}, a⁻¹ = ${AINV[p.a]}<br>
+      <b>D(y) = ${AINV[p.a]}(y − ${p.b}) mod 26</b>
+    </div></div>`;
+  } else if(p.type==='Vigenere'){
+    refHTML=`<div><div class="cb-ilbl">Key: ${p.key}</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;color:var(--nv);letter-spacing:5px;margin-bottom:5px">${p.key}</div>
+    <div style="font-size:10.5px;font-family:'IBM Plex Mono',monospace;color:#888">Shift each ciphertext letter BACK by the corresponding key letter (A=0, B=1, ... Z=25). Key repeats.</div>
+    </div>`;
+  } else if(p.type==='Aristocrat'||p.type==='Patristocrat'||p.type==='Xenocrypt'){
+    refHTML=`<div><div class="cb-ilbl">Substitution key (fills as you type)</div>
+    <table class="ktbl"><tr>${AB.split('').map(c=>`<td>${c}</td>`).join('')}</tr>
+    <tr>${AB.split('').map(c=>`<td id="ak-${c}"></td>`).join('')}</tr></table>
+    <div style="font-size:9.5px;font-family:'IBM Plex Mono',monospace;color:#888;margin-top:4px">Top = ciphertext. Bottom = your plaintext guess. No letter decrypts to itself.${p.type==='Xenocrypt'?' Plaintext is in SPANISH.':''}</div>
+    </div>`;
+  } else if(p.type==='Baconian'){
+    const rows=(l,h)=>AB.split('').slice(l,h).map((_,j)=>`<td style="font-size:9.5px">${(j+l).toString(2).padStart(5,'0').replace(/0/g,'A').replace(/1/g,'B')}</td>`).join('');
+    refHTML=`<div><div class="cb-ilbl">Baconian Table</div>
+    <table class="ktbl"><tr>${AB.split('').slice(0,13).map(c=>`<td style="background:#f2f6fc;color:#666">${c}</td>`).join('')}</tr><tr>${rows(0,13)}</tr></table>
+    <table class="ktbl" style="margin-top:3px"><tr>${AB.split('').slice(13).map(c=>`<td style="background:#f2f6fc;color:#666">${c}</td>`).join('')}</tr><tr>${rows(13,26)}</tr></table>
+    </div>`;
+  } else if(p.type==='Checkerboard'){
+    refHTML=`<div><div class="cb-ilbl">5×5 Polybius Square (Key: ${p.k1})</div>
+    <div style="font-size:10.5px;font-family:'IBM Plex Mono',monospace;color:#888">Each letter → row/column digits. I=J. Build the grid from key: ${p.k1}, then fill remaining letters A-Z.</div></div>`;
+  } else if(p.type==='Hill'){
+    refHTML=`<div><div class="cb-ilbl">Hill Cipher Key Matrix</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--nv)">
+    K = [[${p.m[0][0]}, ${p.m[0][1]}], [${p.m[1][0]}, ${p.m[1][1]}]]<br>
+    Decrypt pairs: find K⁻¹ (mod 26), multiply by each ciphertext pair vector.</div></div>`;
+  } else if(p.type==='Columnar'){
+    refHTML=`<div><div class="cb-ilbl">Key: ${p.key}</div>
+    <div style="font-size:10.5px;font-family:'IBM Plex Mono',monospace;color:#888">Crib: "${p.crib}" appears in plaintext.<br>Columns: ${p.key.length}. Sort key alphabetically to find read order.</div></div>`;
+  }
+
+  card.innerHTML=`
+    <div class="cb-hdrow">
+      <div>
+        <div class="cb-cipbdg">${p.type} Cipher · ${dl}</div>
+        <div class="cb-ttl">Solve the ${p.type}</div>
+        <div class="cb-pmt">${p.prompt}</div>
+      </div>
+      <div class="cb-abtns">
+        <button class="cb-hbtn" onclick="cbHint()">💡 Hint</button>
+        <button class="cb-chkbtn" onclick="cbCheck()">✓ Check</button>
+        <button class="cb-newbtn" onclick="cbNew()">✚ New</button>
+      </div>
+    </div>
+    <hr class="cb-divr">
+    <div style="margin-bottom:6px;font-size:10px;font-family:'IBM Plex Mono',monospace;color:#aaa">Quote by ${p.author}</div>
+    ${inputHTML}
+    <div style="margin-top:18px">${refHTML}</div>
+    <div class="cb-ban" id="cb-ban"></div>`;
+
+  wireBoxes(allIds,p);
+  setTimeout(()=>{const f=document.getElementById(allIds[0]);if(f)f.focus();},80);
+}
+
+function wireBoxes(ids,p){
+  const ptLetters=p.pt.replace(/ /g,'').split('');
+  const totalLetters=ptLetters.length;
+
+  ids.forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    if(id==='fr-single'){
+      el.addEventListener('keydown',e=>{if(e.key==='Enter')cbCheck();});
+      return;
+    }
+    el.addEventListener('keydown',e=>{
+      if(e.key==='Backspace'&&el.value===''){
+        for(let j=i-1;j>=0;j--){const pv=document.getElementById(ids[j]);if(pv&&!pv.disabled){pv.focus();pv.select();break;}}
+        e.preventDefault();
+      }
+    });
+    el.addEventListener('input',()=>{
+      let v=el.value.toUpperCase().replace(/[^A-Z]/g,'');
+      el.value=v.slice(-1);
+      if(el.value){
+        for(let j=i+1;j<ids.length;j++){const nx=document.getElementById(ids[j]);if(nx&&!nx.disabled){nx.focus();break;}}
+      }
+      // Update key tables
+      if((p.type==='Aristocrat'||p.type==='Patristocrat'||p.type==='Xenocrypt')&&el.value){
+        const cl=el.parentElement.querySelector('.cb-cl');
+        if(cl){const cell=document.getElementById('ak-'+cl.textContent.trim());if(cell){cell.textContent=el.value;cell.classList.add('mp');}}
+      }
+      if(p.type==='Caesar'&&el.value) updCaesarTbl(ids,p);
+      // AUTO-CHECK: check if all boxes filled
+      autoCheckIfComplete(ids,ptLetters);
+    });
+  });
+}
+
+function autoCheckIfComplete(ids,ptLetters){
+  if(cbChecked)return;
+  const boxes=ids.map(id=>document.getElementById(id)).filter(Boolean);
+  const allFilled=boxes.every(b=>b.disabled||b.value.trim()!=='');
+  if(!allFilled)return;
+  // Check if all correct
+  let allCorrect=true;
+  boxes.forEach((b,i)=>{
+    if(b.disabled)return;
+    if(b.value.toUpperCase()!==ptLetters[i])allCorrect=false;
+  });
+  if(allCorrect){
+    // Auto-complete with celebration
+    cbChecked=true;cbStopTimer();
+    boxes.forEach(b=>{if(!b.disabled){b.classList.add('cor');b.disabled=true;}});
+    cbSt.c++;cbSt.t++;
+    if(cbSt.best===null||cbSec<cbSt.best)cbSt.best=cbSec;
+    const ban=document.getElementById('cb-ban');
+    if(ban){ban.className='cb-ban ok';ban.textContent=`🎉 Perfect! Solved in ${fmtT(cbSec)} with no hints. — ${cbProb.author}`;}
+    updCBSt();
+  }
+}
+
+function updCaesarTbl(ids,p){
+  let bi=0;
+  p.ct.split(' ').forEach(w=>{
+    w.split('').forEach(cl=>{
+      const box=document.getElementById('bx-'+bi);
+      if(box&&box.value){const ci=AB.indexOf(cl);const cell=document.getElementById('ck'+ci);if(cell)cell.textContent=box.value;}
+      bi++;
+    });
+  });
+}
+
+function cbHint(){
+  if(!cbProb||cbChecked)return;
+  const p=cbProb;
+  if(p.type==='Hill'||p.type==='FractMorse'||p.type==='Nihilist'||p.type==='Porta'){
+    const ban=document.getElementById('cb-ban');
+    if(ban){ban.className='cb-ban ht';ban.textContent='💡 Hint: Plaintext is: "'+p.pt+'" — '+p.author;}
+    return;
+  }
+  const ptLetters=p.pt.replace(/ /g,'').split('');
+  const boxes=document.querySelectorAll('.cb-box');
+  let rev=0;
+  for(let i=0;i<boxes.length&&rev<1;i++){
+    if(!boxes[i].disabled&&boxes[i].value!==ptLetters[i]){
+      boxes[i].value=ptLetters[i];boxes[i].classList.add('hnt');boxes[i].disabled=true;rev++;cbHints++;
+      if((p.type==='Aristocrat'||p.type==='Patristocrat'||p.type==='Xenocrypt')){
+        const cl=boxes[i].parentElement.querySelector('.cb-cl');
+        if(cl){const cell=document.getElementById('ak-'+cl.textContent.trim());if(cell){cell.textContent=ptLetters[i];cell.classList.add('mp');}}
+      }
+      if(p.type==='Caesar') updCaesarTbl([...boxes].map(b=>b.id),p);
+    }
+  }
+  const ids=[...boxes].map(b=>b.id);
+  autoCheckIfComplete(ids,ptLetters);
+  const ban=document.getElementById('cb-ban');
+  if(ban&&!cbChecked){ban.className='cb-ban ht';ban.textContent=`💡 Hint ${cbHints}: ${p.ki} — one letter revealed above.`;}
+}
+
+function cbCheck(){
+  if(!cbProb||cbChecked)return;
+  cbChecked=true;cbStopTimer();
+  const p=cbProb;
+
+  if(p.type==='Hill'||p.type==='FractMorse'||p.type==='Nihilist'||p.type==='Porta'){
+    const inp=document.getElementById('fr-single');
+    const val=(inp?inp.value:'').toUpperCase().trim();
+    const correct=val===p.pt.toUpperCase();
+    cbSt.t++;if(correct)cbSt.c++;
+    const ban=document.getElementById('cb-ban');
+    if(ban){
+      if(correct){ban.className='cb-ban ok';ban.textContent=`✓ Correct! Plaintext: ${p.pt} — ${p.author}`;}
+      else{ban.className='cb-ban no';ban.textContent=`✗ Incorrect. Answer: ${p.pt} — ${p.author} | Key: ${p.ki}`;}
+    }
+    updCBSt();return;
+  }
+
+  const ptLetters=p.pt.replace(/ /g,'').split('');
+  const boxes=document.querySelectorAll('.cb-box');
+  let cor=0;
+  boxes.forEach((b,i)=>{
+    if(b.disabled){cor++;return;}
+    if(b.value===ptLetters[i]){b.classList.add('cor');b.disabled=true;cor++;}
+    else{b.classList.add('wrg');b.value=ptLetters[i];b.disabled=true;}
+  });
+  const allCor=cor===ptLetters.length;
+  cbSt.t++;if(allCor&&cbHints===0)cbSt.c++;else if(allCor)cbSt.c++;
+  if(allCor&&cbSt.best===null||allCor&&cbSec<cbSt.best)cbSt.best=cbSec;
+  const ban=document.getElementById('cb-ban');
+  if(ban){
+    if(allCor&&cbHints===0){ban.className='cb-ban ok';ban.textContent=`✓ Perfect! Solved in ${fmtT(cbSec)} with no hints. — ${p.author}`;}
+    else if(allCor){ban.className='cb-ban ok';ban.textContent=`✓ Correct (${cbHints} hint${cbHints>1?'s':''}). ${fmtT(cbSec)}. — ${p.author}`;}
+    else{ban.className='cb-ban no';ban.textContent=`✗ Incorrect. Correct answer shown. Plaintext: ${p.pt} — ${p.author} | Key: ${p.ki}`;}
+  }
+  updCBSt();
+}
+
+// ============================================================
+// NAVIGATION & SIDEBAR BUILD
+// ============================================================
+function showHome(){
+  cbStopTimer();
+  document.querySelectorAll('.sb-li').forEach(e=>e.classList.remove('on'));
+  document.getElementById('si-home').classList.add('on');
+  document.getElementById('home-view').style.display='block';
+  document.getElementById('cb-view').style.display='none';
+  document.getElementById('pv').style.display='none';
+}
+
+function openCB(){
+  document.querySelectorAll('.sb-li').forEach(e=>e.classList.remove('on'));
+  document.getElementById('si-cb').classList.add('on');
+  document.getElementById('home-view').style.display='none';
+  document.getElementById('cb-view').style.display='flex';
+  document.getElementById('pv').style.display='none';
+  cbNew();
+}
+
+function startEvent(id){
+  if(id==='cb'){openCB();return;}
+  cbStopTimer();
+  document.querySelectorAll('.sb-li').forEach(e=>e.classList.remove('on'));
+  const si=document.getElementById('si-'+id);if(si)si.classList.add('on');
+  const ev=EVENTS.find(e=>e.id===id);
+  pvEvent=id;pvDiff='inv';pvSt={c:0,t:0};pvIdx=0;pvAns=false;pvSel=-1;
+  document.getElementById('home-view').style.display='none';
+  document.getElementById('cb-view').style.display='none';
+  const pv=document.getElementById('pv');pv.style.display='flex';pv.style.flexDirection='column';
+  document.getElementById('pv-name').textContent=ev?ev.name:id;
+  document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('active','inv','reg','nat'));
+  document.querySelector('.dbtn.inv').classList.add('active','inv');
+  ldProbs();updPVSt();renderQ();
+}
+
+// Build sidebar + home grid
+function buildUI(){
+  const sortedEvs=[...EVENTS].sort((a,b)=>a.name.localeCompare(b.name));
+
+  // Sidebar
+  const sbItems=document.getElementById('sb-items');
+  sbItems.innerHTML='<div class="sb-li on" id="si-home" onclick="showHome()"><span class="ic">🏠</span>Home</div>';
+  sortedEvs.forEach(ev=>{
+    sbItems.innerHTML+=`<div class="sb-li" id="si-${ev.id}" onclick="startEvent('${ev.id}')"><span class="ic">${ev.icon}</span>${ev.name}</div>`;
+  });
+
+  // Home grid
+  const grid=document.getElementById('home-grid');
+  const featured=['cb','circuit','anatomy','dd','heredity','rocks','dynplanet','meteorology','scrambler','mission','entomology','solar'];
+  const shown=featured.map(id=>EVENTS.find(e=>e.id===id)).filter(Boolean).slice(0,8);
+  shown.forEach((ev,i)=>{
+    const col=i%2===0?'nv':'gd';
+    grid.innerHTML+=`<div class="ev-card ${col}" onclick="startEvent('${ev.id}')">
+      <span class="ci">${ev.icon}</span>
+      <h3>${ev.name}</h3>
+      <div class="cd">${ev.desc}</div>
+      <span class="sa">Start →</span>
+    </div>`;
+  });
+}
+
+// ============================================================
+// GENERIC PRACTICE
+// ============================================================
+let pvEvent='circuit',pvDiff='inv',pvSt={c:0,t:0},pvAns=false,pvSel=-1,pvProbs=[],pvIdx=0;
+
+function ldProbs(){
+  const all=GP[pvEvent]||[];
+  pvProbs=all.filter(p=>p.d===pvDiff);
+  if(!pvProbs.length)pvProbs=[...all];
+  if(!pvProbs.length){pvProbs=[{d:'inv',t:'mc',q:'No problems yet for this event/difficulty — check back soon!',o:['OK','OK','OK','OK'],a:0,ex:'More problems are being added continuously.'}];}
+  pvProbs=[...pvProbs].sort(()=>Math.random()-.5);
+  pvIdx=0;
+}
+
+function setDiff(d,btn){
+  pvDiff=d;
+  document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('active','inv','reg','nat'));
+  btn.classList.add('active',d);
+  ldProbs();pvAns=false;pvSel=-1;updPVSt();renderQ();
+}
+
+function updPVSt(){
+  document.getElementById('ps-c').textContent=pvSt.c;
+  document.getElementById('ps-t').textContent=pvSt.t;
+  document.getElementById('ps-p').textContent=pvSt.t>0?Math.round((pvSt.c/pvSt.t)*100)+'%':'—';
+  document.getElementById('pfill').style.width=(pvSt.t>0?Math.min(100,(pvSt.c/pvSt.t)*100):0)+'%';
+}
+
+function renderQ(){
+  const c=document.getElementById('qcon');
+  if(!pvProbs.length){c.innerHTML='<p style="text-align:center;padding:32px;font-family:IBM Plex Mono,monospace;color:#888">No problems for this difficulty.</p>';return;}
+  const p=pvProbs[pvIdx%pvProbs.length];
+  pvAns=false;pvSel=-1;
+  const pn=(pvIdx%pvProbs.length)+1,tot=pvProbs.length;
+  const dl={'inv':'Invitational','reg':'Regional','nat':'National'}[pvDiff]||'Invitational';
+  const evName=(EVENTS.find(e=>e.id===pvEvent)||{name:pvEvent}).name;
+  let body='';
+  if(p.t==='mc'){
+    body=`<div class="albl">Select one answer</div>
+    <div class="opts">${p.o.map((o,i)=>`<div class="opt" id="op${i}" onclick="pvSelMC(${i})"><span class="ol">${'ABCD'[i]}</span><span class="ot">${o}</span></div>`).join('')}</div>
+    <div class="ar"><button class="bpri" id="sbtn" onclick="pvSubMC()" disabled>Submit</button><button class="bsec" onclick="pvNext()">Skip →</button></div>`;
+  }else{
+    body=`<div class="albl">Free response — write your full answer</div>
+    <textarea class="fri" id="frin" placeholder="Type your answer here. No hints, no autofill."></textarea>
+    <div class="ar"><button class="bpri" onclick="pvSubFR()">Check Answer</button><button class="bsec" onclick="pvNext()">Skip →</button></div>`;
+  }
+  c.innerHTML=`<div class="qhdr"><div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="badge bdg-m">${evName}</span><span class="badge bdg-g">${dl}</span>
+    <span class="badge bdg-o">${p.t==='mc'?'Multiple Choice':'Free Response'}</span></div>
+    <div class="qtext">${p.q}</div></div>
+    <div class="qnum">Q${pn}/${tot}</div></div>
+    <div class="asec">${body}<div class="expln" id="expl"><h4>Explanation</h4><p id="expt"></p></div></div>`;
+}
+
+function pvSelMC(i){if(pvAns)return;pvSel=i;document.querySelectorAll('.opt').forEach((e,j)=>e.classList.toggle('sel',j===i));const sb=document.getElementById('sbtn');if(sb)sb.disabled=false;}
+function pvSubMC(){
+  if(pvAns||pvSel<0)return;pvAns=true;
+  const p=pvProbs[pvIdx%pvProbs.length];pvSt.t++;if(pvSel===p.a)pvSt.c++;
+  document.querySelectorAll('.opt').forEach((e,j)=>{if(j===p.a)e.classList.add('cor');else if(j===pvSel&&pvSel!==p.a)e.classList.add('wrg');});
+  pvEx(p.ex);updPVSt();const sb=document.getElementById('sbtn');if(sb)sb.disabled=true;addNB();
+}
+function pvSubFR(){
+  if(pvAns)return;pvAns=true;
+  const p=pvProbs[pvIdx%pvProbs.length];pvSt.t++;
+  const v=(document.getElementById('frin')||{value:''}).value.trim();
+  if(v.length>8)pvSt.c++;
+  pvEx('Model answer:\n'+p.a+'\n\n'+p.ex);updPVSt();addNB();
+}
+function pvEx(txt){const el=document.getElementById('expl'),et=document.getElementById('expt');if(el&&et){et.textContent=txt;el.classList.add('show');}}
+function addNB(){const row=document.querySelector('.ar');if(row&&!row.querySelector('.bmag')){const nb=document.createElement('button');nb.className='bmag';nb.textContent='Next →';nb.onclick=pvNext;row.insertBefore(nb,row.firstChild);}}
+function pvNext(){pvSel=-1;pvAns=false;pvIdx++;if(pvIdx>=pvProbs.length){pvProbs=[...pvProbs].sort(()=>Math.random()-.5);pvIdx=0;}renderQ();}
+
+// INIT
+buildUI();
+showHome();
+</script>
+</body>
+</html>
